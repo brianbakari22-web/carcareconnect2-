@@ -9,6 +9,10 @@ const corsHeaders = {
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders })
   try {
+    const hookSecret = Deno.env.get("AUTH_HOOK_SECRET")
+    if (!hookSecret || req.headers.get("x-hook-secret") !== hookSecret) {
+      return new Response(JSON.stringify({ error: "unauthorized" }), { status: 401, headers: corsHeaders })
+    }
     const payload = await req.json()
     console.log("Auth hook payload:", JSON.stringify(payload).substring(0, 200))
 
