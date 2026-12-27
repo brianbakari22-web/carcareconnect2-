@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { MarketplaceIcon, HomeIcon, GOServiceIcon, ServicesIcon, DiscoverIcon, MechanicIcon, CheckIcon, CloseIcon, WalletIcon, ChatIcon, ShieldIcon, WarningIcon } from "../../lib/cccIcons"
+import { MarketplaceIcon, HomeIcon, GOServiceIcon, ServicesIcon, DiscoverIcon, MechanicIcon, CheckIcon, CloseIcon, WalletIcon, ChatIcon, ShieldIcon, WarningIcon, VehicleIcon, ProfileIcon } from "../../lib/cccIcons"
 import { supabase } from "../../lib/supabase"
 import { pushNotify } from "../../lib/pushNotify"
 import { useAuth } from "../../contexts/AuthContext"
@@ -36,6 +36,8 @@ export default function ProviderBookings() {
   const [existingReports, setExistingReports] = useState({})
   const [selectedMechanic, setSelectedMechanic] = useState("")
   const [showParts, setShowParts] = useState(null)
+  const [vehicleMap, setVehicleMap] = useState({})
+  const [customerMap, setCustomerMap] = useState({})
 
   useEffect(() => {
     if (!user) return
@@ -80,6 +82,17 @@ export default function ProviderBookings() {
       supabase.from("mechanics").select("*").eq("provider_id", user.id).eq("is_active", true).eq("is_available", true),
     ])
     setBookings(bks||[])
+    try {
+      const vIds = [...new Set((bks||[]).map(x=>x.vehicle_id).filter(Boolean))]
+      const cIds = [...new Set((bks||[]).map(x=>x.customer_id).filter(Boolean))]
+      const [vr, cr] = await Promise.all([
+        vIds.length ? supabase.from("vehicles").select("id,make,model,year,color,license_plate").in("id", vIds) : Promise.resolve({ data:[] }),
+        cIds.length ? supabase.from("profile_public").select("id,first_name,last_name").in("id", cIds) : Promise.resolve({ data:[] }),
+      ])
+      const vm = {}; (vr.data||[]).forEach(v=>{ vm[v.id] = v })
+      const cm = {}; (cr.data||[]).forEach(c=>{ cm[c.id] = c })
+      setVehicleMap(vm); setCustomerMap(cm)
+    } catch(e) {}
     setMechanics(mechs||[])
 
     if (bks?.length) {
@@ -323,6 +336,8 @@ export default function ProviderBookings() {
                   <span style={{ fontSize:10, padding:"1px 7px", borderRadius:10, background:`${cat.color}20`, color:cat.color }}>{cat.label}</span>
                 </div>
                 <div style={{ fontSize:11, color:"#777777" }}>{b.booking_date} · {b.booking_time?.slice(0,5)}</div>
+                {customerMap[b.customer_id]&&<div style={{ fontSize:11, color:"#555555", marginTop:3, display:"flex", alignItems:"center", gap:4 }}><ProfileIcon size={11} color="#555555"/> {customerMap[b.customer_id].first_name} {customerMap[b.customer_id].last_name}</div>}
+                {vehicleMap[b.vehicle_id]&&<div style={{ fontSize:11, color:"#555555", marginTop:2, display:"flex", alignItems:"center", gap:4 }}><VehicleIcon size={11} color="#555555"/> {[vehicleMap[b.vehicle_id].color, vehicleMap[b.vehicle_id].make, vehicleMap[b.vehicle_id].model].filter(Boolean).join(" ")}{vehicleMap[b.vehicle_id].license_plate ? " " + "·" + " " + vehicleMap[b.vehicle_id].license_plate : ""}</div>}
                 {b.booking_number&&<div style={{ fontSize:10, color:"#888888", marginTop:2 }}>#{b.booking_number}</div>}
                 {b.problem_description&&<div style={{ fontSize:11, color:"#555555", marginTop:4, fontStyle:"italic" }}>&quot;{b.problem_description}&quot;</div>}
                 {b.assigned_mechanic_id&&<div style={{ fontSize:11, color:"#1d9e75", marginTop:2, display:"flex", alignItems:"center", gap:3 }}><MechanicIcon size={11} color="#1d9e75"/> Mechanic assigned</div>}
