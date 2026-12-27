@@ -21,7 +21,10 @@ const TYPE_CONFIG = {
   auto_glass:      { label:"Auto Glass",            icon:"globe", color:"#1d9e75", focus:"bookings" },
 }
 
-export default function ProviderDashboard() {
+const TYPE_ICONS = { services:ServicesIcon, vehicle:VehicleIcon, parts:PartsIcon, parts2:PartsIcon, marketplace:MarketplaceIcon, power:PowerIcon, discover:DiscoverIcon, mechanic:MechanicIcon, globe:GlobeIcon }
+function renderTypeIcon(name) { const I = TYPE_ICONS[name]; return I ? <I size={13} color="#fff"/> : null }
+
+function ProviderDashboardInner() {
   const { user, profile, updateProfile } = useAuth()
   const [hasGoService, setHasGoService] = useState(false)
   const [isOnlineGo, setIsOnlineGo] = useState(false)
@@ -40,23 +43,6 @@ export default function ProviderDashboard() {
   const [uploadingPhoto, setUploadingPhoto] = useState(false)
   const providerType = profile?.provider_type || "garage"
 
-  // Suspension check
-  if (profile?.is_banned) return (
-    <div style={{ padding:"2rem", textAlign:"center", color:"#e24b4a" }}>
-      <div style={{ marginBottom:10, display:"flex", justifyContent:"center" }}><CloseIcon size={32} color="#e24b4a"/></div>
-      <div style={{ fontFamily:"Syne", fontSize:18, fontWeight:800, marginBottom:8 }}>Account Permanently Banned</div>
-      <div style={{ fontSize:13, color:"#666" }}>Your account has been permanently banned due to repeated service violations. Contact support if you believe this is an error.</div>
-    </div>
-  )
-  if (profile?.is_suspended) return (
-    <div style={{ padding:"2rem", textAlign:"center", color:"#e6821e" }}>
-      <div style={{ fontSize:32, marginBottom:10 }}>⏸️</div>
-      <div style={{ fontFamily:"Syne", fontSize:18, fontWeight:800, marginBottom:8 }}>Account Suspended</div>
-      <div style={{ fontSize:13, color:"#666", marginBottom:8 }}>Your account has been temporarily suspended due to a service claim. You cannot accept new bookings during this period.</div>
-      {profile?.suspension_expires_at&&<div style={{ fontSize:12, color:"#e6821e" }}>Suspension lifts: {new Date(profile.suspension_expires_at).toLocaleString()}</div>}
-      <div style={{ fontSize:11, color:"#888", marginTop:8 }}>Contact support at carcareconnect254@gmail.com to appeal.</div>
-    </div>
-  )
   const config = TYPE_CONFIG[providerType] || TYPE_CONFIG.garage
   const isInventoryFocus = config.focus === "inventory"
 
@@ -72,10 +58,10 @@ export default function ProviderDashboard() {
     const sub = supabase.channel("prov-dash-v2")
       .on("postgres_changes", { event:"INSERT", schema:"public", table:"bookings", filter:`provider_id=eq.${user.id}` }, payload => {
         load()
-        toast.success(`New booking: ${payload.new.service_name} 🎉`, { duration:10000 })
+        toast.success(`New booking: ${payload.new.service_name}`, { duration:10000 })
       })
       .on("postgres_changes", { event:"UPDATE", schema:"public", table:"bookings", filter:`provider_id=eq.${user.id}` }, () => load())
-      .on("postgres_changes", { event:"INSERT", schema:"public", table:"orders", filter:`provider_id=eq.${user.id}` }, payload => { load(); toast.success(`New order received! 📦 Order #${payload.new.order_number||""}`, { duration:10000 }) })
+      .on("postgres_changes", { event:"INSERT", schema:"public", table:"orders", filter:`provider_id=eq.${user.id}` }, payload => { load(); toast.success(`New order received! Order #${payload.new.order_number||""}`, { duration:10000 }) })
       .on("postgres_changes", { event:"UPDATE", schema:"public", table:"orders", filter:`provider_id=eq.${user.id}` }, () => load())
       .subscribe()
     return () => supabase.removeChannel(sub)
@@ -94,8 +80,12 @@ export default function ProviderDashboard() {
     setIsOnlineGo(!!prof?.is_online)
     const b = bks||[]; const i = inv||[]; const o = ords||[]
     setBookings(b); setInventory(i); setOrders(o)
-    setBookingStats({ pending:b.filter(x=>x.status==="pending").length, confirmed:b.filter(x=>x.status==="confirmed").length, completed:b.filter(x=>x.status==="completed").length, earnings:b.filter(x=>x.status==="completed").reduce((s,x)=>s+Number(x.provider_earnings||0),0) })
-    setOrderStats({ pending:o.filter(x=>x.status==="pending").length, revenue:o.filter(x=>x.status==="delivered").reduce((s,x)=>s+Number(x.provider_earnings||0),0), items:i.length, lowStock:i.filter(x=>x.stock_quantity<=5&&x.is_active).length })
+    const { data: allB } = await supabase.from("bookings").select("status,provider_earnings").eq("provider_id", user.id).eq("is_archived", false)
+    const ab = allB||[]
+    setBookingStats({ pending:ab.filter(x=>x.status==="pending").length, confirmed:ab.filter(x=>x.status==="confirmed").length, completed:ab.filter(x=>x.status==="completed").length, earnings:ab.filter(x=>x.status==="completed").reduce((t,x)=>t+Number(x.provider_earnings||0),0) })
+    const { data: allO } = await supabase.from("orders").select("status,provider_earnings").eq("provider_id", user.id)
+    const ao = allO||[]
+    setOrderStats({ pending:ao.filter(x=>x.status==="pending").length, revenue:ao.filter(x=>x.status==="delivered").reduce((t,x)=>t+Number(x.provider_earnings||0),0), items:i.length, lowStock:i.filter(x=>x.stock_quantity<=5&&x.is_active).length })
     setLoading(false)
   }
 
@@ -148,7 +138,7 @@ export default function ProviderDashboard() {
               {businessName}
             </div>
             <div style={{ fontSize:11, color:"rgba(255,255,255,0.85)" }}>
-              {config.icon} {config.label} · Keep {commissionDisplay.provider}%
+              <span style={{ display:"inline-flex", alignItems:"center", gap:5, verticalAlign:"middle" }}>{renderTypeIcon(config.icon)}{config.label}</span> · Keep {commissionDisplay.provider}%
             </div>
             {profile?.is_verified&&(
               <div style={{ fontSize:10, color:"#fff", marginTop:4, background:"rgba(255,255,255,0.2)", borderRadius:20, padding:"2px 10px", display:"inline-block" }}>
@@ -172,9 +162,9 @@ export default function ProviderDashboard() {
         {isInventoryFocus ? (
           <div style={{ display:"grid", gridTemplateColumns:"repeat(2,1fr)", gap:8 }}>
             {[
-              { label:"Pending orders", value:orderStats.pending, color:orderStats.pending>0?"#e6821e":"#555", icon:"🛒" },
+              { label:"Pending orders", value:orderStats.pending, color:orderStats.pending>0?"#e6821e":"#555", icon:"orders" },
               { label:"Inventory items", value:orderStats.items, color:"#378add", icon:"orders" },
-              { label:"Low stock", value:orderStats.lowStock, color:orderStats.lowStock>0?"#e24b4a":"#555", icon:"⚠️" },
+              { label:"Low stock", value:orderStats.lowStock, color:orderStats.lowStock>0?"#e24b4a":"#555", icon:"warning" },
               { label:"Revenue", value:"KES "+orderStats.revenue.toLocaleString(), color:"#1d9e75", icon:"wallet" },
             ].map(s=>(
               <div key={s.label} style={{ background:s.pulse?"#fff8f0":"#f8f8f8", borderRadius:10, padding:"0.75rem", display:"flex", alignItems:"center", gap:8, border:s.pulse?"2px solid #e6821e30":"2px solid transparent", boxShadow:s.pulse?"0 0 8px #e6821e20":"none" }}>
@@ -182,7 +172,7 @@ export default function ProviderDashboard() {
               {s.icon==="orders"?<OrdersIcon size={20} color={s.color}/>:
                s.icon==="wallet"?<WalletIcon size={20} color={s.color}/>:
                s.icon==="success"?<SuccessIcon size={20} color={s.color}/>:
-               <ServicesIcon size={20} color={s.color}/>}
+               s.icon==="warning"?<WarningIcon size={20} color={s.color}/>:<ServicesIcon size={20} color={s.color}/>}
             </div>
                 <div>
                   <div style={{ fontFamily:"Syne", fontSize:16, fontWeight:800, color:s.color }}>{s.value}</div>
@@ -226,7 +216,7 @@ export default function ProviderDashboard() {
         {hasGoService&&!isOnlineGo&&(
           <div style={{ background:"#fff8f0", border:"2px solid #e6821e", borderRadius:12, padding:"1rem", marginBottom:"1rem", display:"flex", alignItems:"center", justifyContent:"space-between", gap:12, flexWrap:"wrap" }}>
             <div style={{ display:"flex", alignItems:"center", gap:10 }}>
-              <span style={{ fontSize:22 }}>🚨</span>
+              <WarningIcon size={22} color="#e6821e"/>
               <div>
                 <div style={{ fontFamily:"Syne", fontSize:13, fontWeight:800, color:"#e6821e" }}>You're offline for GO Service</div>
                 <div style={{ fontSize:11, color:"#888" }}>You won't receive emergency requests until you go online</div>
@@ -241,7 +231,7 @@ export default function ProviderDashboard() {
         {/* SERVICE GUARANTEE POLICY */}
         {showPolicy&&(
           <div style={{ background:"#fff5f5", border:"2px solid #e24b4a", borderRadius:12, padding:"1.25rem", marginBottom:"1rem" }}>
-            <div style={{ fontFamily:"Syne", fontSize:15, fontWeight:800, color:"#e24b4a", marginBottom:8 }}>🛡️ Service Guarantee Policy</div>
+            <div style={{ fontFamily:"Syne", fontSize:15, fontWeight:800, color:"#e24b4a", marginBottom:8 }}><span style={{ display:"inline-flex", alignItems:"center", gap:6 }}><ShieldIcon size={16} color="#e24b4a"/> Service Guarantee Policy</span></div>
             <div style={{ fontSize:12, color:"#555", lineHeight:1.8, marginBottom:"1rem" }}>
               Car Care Connect operates a <strong>Service Guarantee</strong> for all customers. As a provider, you must be aware:
             </div>
@@ -252,7 +242,7 @@ export default function ProviderDashboard() {
               { icon:"✅", text:"Always deliver excellent, professional service to avoid claims" },
             ].map(item=>(
               <div key={item.icon} style={{ display:"flex", gap:10, alignItems:"flex-start", marginBottom:6 }}>
-                <span style={{ fontSize:14, flexShrink:0 }}>{item.icon}</span>
+                <span style={{ flexShrink:0, display:"flex", marginTop:2 }}>{item.icon==="warning"?<WarningIcon size={14} color="#e6821e"/>:(item.icon==="block"||item.icon==="error")?<CloseIcon size={14} color="#e24b4a"/>:<SuccessIcon size={14} color="#1d9e75"/>}</span>
                 <span style={{ fontSize:12, color:"#555", lineHeight:1.5 }}>{item.text}</span>
               </div>
             ))}
@@ -397,4 +387,26 @@ export default function ProviderDashboard() {
       </div>
     </div>
   )
+}
+
+export default function ProviderDashboard() {
+  const { profile } = useAuth()
+  // Suspension check
+  if (profile?.is_banned) return (
+    <div style={{ padding:"2rem", textAlign:"center", color:"#e24b4a" }}>
+      <div style={{ marginBottom:10, display:"flex", justifyContent:"center" }}><CloseIcon size={32} color="#e24b4a"/></div>
+      <div style={{ fontFamily:"Syne", fontSize:18, fontWeight:800, marginBottom:8 }}>Account Permanently Banned</div>
+      <div style={{ fontSize:13, color:"#666" }}>Your account has been permanently banned due to repeated service violations. Contact support if you believe this is an error.</div>
+    </div>
+  )
+  if (profile?.is_suspended) return (
+    <div style={{ padding:"2rem", textAlign:"center", color:"#e6821e" }}>
+      <div style={{ marginBottom:10, display:"flex", justifyContent:"center" }}><ClockIcon size={32} color="#e6821e"/></div>
+      <div style={{ fontFamily:"Syne", fontSize:18, fontWeight:800, marginBottom:8 }}>Account Suspended</div>
+      <div style={{ fontSize:13, color:"#666", marginBottom:8 }}>Your account has been temporarily suspended due to a service claim. You cannot accept new bookings during this period.</div>
+      {profile?.suspension_expires_at&&<div style={{ fontSize:12, color:"#e6821e" }}>Suspension lifts: {new Date(profile.suspension_expires_at).toLocaleString()}</div>}
+      <div style={{ fontSize:11, color:"#888", marginTop:8 }}>Contact support at carcareconnect254@gmail.com to appeal.</div>
+    </div>
+  )
+  return <ProviderDashboardInner />
 }
