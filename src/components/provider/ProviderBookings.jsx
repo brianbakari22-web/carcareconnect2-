@@ -19,9 +19,11 @@ const CATEGORIES = {
 }
 
 export default function ProviderBookings() {
-  const { user } = useAuth()
+  const { user, profile } = useAuth()
   const { t, language } = useLanguage()
   const isMobile = useIsMobile()
+  const canAssignMechanic = ["garage","garage_premium","auto_electrician"].includes(profile?.provider_type||"garage")
+  const isCarWash = profile?.provider_type === "car_wash"
   const [bookings, setBookings] = useState([])
   const [mechanics, setMechanics] = useState([])
   const [filter, setFilter] = useState("all")
@@ -42,16 +44,16 @@ export default function ProviderBookings() {
     const sub = supabase.channel("provider-bookings-live")
       .on("postgres_changes", { event:"INSERT", schema:"public", table:"bookings", filter:`provider_id=eq.${user.id}` }, payload => {
         load()
-        toast.success(`New booking: ${payload.new.service_name} 🎉`, { duration:8000 })
+        toast.success(`New booking: ${payload.new.service_name}`, { duration:8000 })
       })
       .on("postgres_changes", { event:"UPDATE", schema:"public", table:"bookings", filter:`provider_id=eq.${user.id}` }, payload => {
         load()
         const status = payload.new.status
         if (status === "cancelled") toast.error("Booking cancelled by customer")
-        else if (status === "confirmed") toast.success("Booking confirmed ✅")
-        else if (status === "in-progress") toast("Service started 🔧")
-        else if (status === "completed") toast.success("Service completed ✅")
-        else toast("Booking updated", { icon:"📋" })
+        else if (status === "confirmed") toast.success("Booking confirmed")
+        else if (status === "in-progress") toast("Service started")
+        else if (status === "completed") toast.success("Service completed")
+        else toast("Booking updated")
       })
       .subscribe()
     return () => supabase.removeChannel(sub)
@@ -118,11 +120,11 @@ export default function ProviderBookings() {
     toast.success(`Booking ${status}`)
     if (booking?.customer_id) {
       const STATUS_MESSAGES = {
-        confirmed: { title: "Booking confirmed! ✅", message: `Your booking for ${booking.service_name} has been confirmed by the provider.` },
-        "in-progress": { title: "Service started 🔧", message: `Work has started on your ${booking.service_name}.` },
+        confirmed: { title: "Booking confirmed!", message: `Your booking for ${booking.service_name} has been confirmed by the provider.` },
+        "in-progress": { title: "Service started", message: `Work has started on your ${booking.service_name}.` },
         completed: booking.is_concierge
-          ? { title: "Service complete! ✅", message: `Your ${booking.service_name} is done. Your driver will bring your vehicle back shortly.` }
-          : { title: "Service complete! ✅", message: `Your ${booking.service_name} is done. Please confirm to release payment.` },
+          ? { title: "Service complete!", message: `Your ${booking.service_name} is done. Your driver will bring your vehicle back shortly.` }
+          : { title: "Service complete!", message: `Your ${booking.service_name} is done. Please confirm to release payment.` },
         cancelled: { title: "Booking declined", message: `Your booking for ${booking.service_name} was declined by the provider.` },
       }
       const msg = STATUS_MESSAGES[status]
@@ -152,7 +154,7 @@ export default function ProviderBookings() {
         if (booking?.customer_id) {
           await supabase.from("notifications").insert({
             user_id: booking.customer_id,
-            title: "Mechanic Assigned 👨‍🔧",
+            title: "Mechanic Assigned",
             message: "A mechanic has been assigned to your booking. They will be with you shortly.",
             type: "info"
           })
@@ -168,7 +170,7 @@ export default function ProviderBookings() {
           })
         }
       }
-      toast.success("Mechanic assigned — customer notified! 👨‍🔧")
+      toast.success("Mechanic assigned — customer notified!")
       setAssigningMechanic(null)
       setSelectedMechanic("")
       load()
@@ -196,13 +198,13 @@ export default function ProviderBookings() {
       await supabase.from("notifications").insert([
         {
           user_id: booking.customer_id,
-          title: "Service completed! How was it? ⭐",
+          title: "Service completed! How was it?",
           message: "Your "+booking.service_name+" has been completed! Please go to My Bookings → tap the booking → Leave a Review. Your feedback helps other customers and earns you 50 bonus loyalty points!",
           type: "success"
         },
         {
           user_id: booking.customer_id,
-          title: "Payment reminder 💳",
+          title: "Payment reminder",
           message: "Please complete payment for your "+booking.service_name+" service. Amount: KES "+Number(booking.updated_total||booking.total_amount).toLocaleString(),
           type: "info"
         }
@@ -267,7 +269,7 @@ export default function ProviderBookings() {
       {/* Parts requests banner */}
       {partsRequests.length>0&&(
         <div style={{ background:"#fff8f0", border:"1px solid #e6821e40", borderRadius:10, padding:"0.75rem", marginBottom:"1rem" }}>
-          <div style={{ fontFamily:"Syne", fontSize:13, fontWeight:700, color:"#e6821e", marginBottom:8 }}>🔩 Mechanic Parts Requests ({partsRequests.length})</div>
+          <div style={{ fontFamily:"Syne", fontSize:13, fontWeight:700, color:"#e6821e", marginBottom:8 }}>Mechanic Parts Requests ({partsRequests.length})</div>
           {partsRequests.map(pr=>(
             <div key={pr.id} style={{ background:"#ffffff", borderRadius:8, padding:"0.75rem", marginBottom:6, border:"1px solid #eeeeee" }}>
               <div style={{ display:"flex", justifyContent:"space-between", alignItems:"flex-start", marginBottom:4 }}>
@@ -286,11 +288,11 @@ export default function ProviderBookings() {
               <div style={{ display:"flex", gap:6 }}>
                 <button onClick={()=>updatePartsStatus(pr.id,"approved")}
                   style={{ background:"#f0fdf4", border:"1px solid #1d9e7540", borderRadius:6, color:"#1d9e75", fontSize:10, fontWeight:700, padding:"4px 10px", cursor:"pointer" }}>
-                  ✓ Approve
+                  Approve
                 </button>
                 <button onClick={()=>updatePartsStatus(pr.id,"rejected")}
                   style={{ background:"#fff5f5", border:"1px solid #e24b4a40", borderRadius:6, color:"#e24b4a", fontSize:10, fontWeight:700, padding:"4px 10px", cursor:"pointer" }}>
-                  ✗ Reject
+                  Reject
                 </button>
               </div>
             </div>
@@ -332,7 +334,7 @@ export default function ProviderBookings() {
                 )}
                 {b.parts_details?.length>0&&(
                   <div style={{ fontSize:11, color:b.parts_approved?"#1d9e75":"#e6821e", marginTop:2 }}>
-                    <ServicesIcon size={11} color="currentColor"/> Parts: {b.parts_details.length} item{b.parts_details.length!==1?"s":""} · {b.parts_approved?"✓ Approved":"Awaiting approval"}
+                    <ServicesIcon size={11} color="currentColor"/> Parts: {b.parts_details.length} item{b.parts_details.length!==1?"s":""} · {b.parts_approved?"Approved":"Awaiting approval"}
                   </div>
                 )}
               </div>
@@ -351,10 +353,10 @@ export default function ProviderBookings() {
               </>}
 
               {["confirmed","driver-assigned","arrived-for-pickup"].includes(b.status)&&<>
-                <button onClick={()=>{ setAssigningMechanic(b.id); setSelectedMechanic("") }}
+                {canAssignMechanic&&(<button onClick={()=>{ setAssigningMechanic(b.id); setSelectedMechanic("") }}
                   style={{ background:"#faf5ff", border:"1px solid #8b5cf640", borderRadius:7, color:"#8b5cf6", fontSize:11, padding:"5px 10px", cursor:"pointer" }}>
                   <><MechanicIcon size={13} color="currentColor"/> Assign mechanic</>
-                </button>
+                </button>)}
                 <button onClick={()=>updateStatus(b.id,"in-progress")}
                   style={{ background:"#f0fdf4", border:"1px solid #1d9e7540", borderRadius:7, color:"#1d9e75", fontSize:11, padding:"5px 10px", cursor:"pointer" }}>
                   Start
@@ -367,7 +369,7 @@ export default function ProviderBookings() {
               {["in-progress","arrived-at-dropoff"].includes(b.status)&&!b.service_completed_at&&(
                 <button onClick={()=>completeAndFreeMechanic(b.id, b.assigned_mechanic_id)}
                   style={{ background:"#f0fdf4", border:"1px solid #1d9e7540", borderRadius:7, color:"#1d9e75", fontSize:11, padding:"5px 10px", cursor:"pointer" }}>
-                  ✓ Complete
+                  Complete
                 </button>
               )}
 
@@ -375,28 +377,28 @@ export default function ProviderBookings() {
                 {!reports.pickup&&(
                   <button onClick={()=>{ setShowReport(b.id); setReportType("pickup") }}
                     style={{ background:"#eff6ff", border:"1px solid #378add40", borderRadius:7, color:"#378add", fontSize:11, padding:"5px 10px", cursor:"pointer" }}>
-                    📋 Pickup report
+                    Pickup report
                   </button>
                 )}
                 {reports.pickup&&!reports.dropoff&&(
                   <button onClick={()=>{ setShowReport(b.id); setReportType("dropoff") }}
                     style={{ background:"#f0fdf4", border:"1px solid #1d9e7540", borderRadius:7, color:"#1d9e75", fontSize:11, padding:"5px 10px", cursor:"pointer" }}>
-                    📋 Dropoff report
+                    Dropoff report
                   </button>
                 )}
               </>}
 
-              {["confirmed","in-progress"].includes(b.status)&&(
+              {!isCarWash&&["confirmed","in-progress"].includes(b.status)&&(
                 <button onClick={()=>setShowParts(showParts===b.id?null:b.id)}
                   style={{ background:"#eff6ff", border:"1px solid #378add40", borderRadius:7, color:"#378add", fontSize:11, padding:"5px 10px", cursor:"pointer" }}>
-                  🔧 {b.parts_details?.length>0?"Edit parts":"Add parts"}
+                  {b.parts_details?.length>0?"Edit parts":"Add parts"}
                 </button>
               )}
 
               {b.status==="completed"&&(
                 <button onClick={()=>downloadBookingInvoice(b)}
                   style={{ background:"#f0fdf4", border:"1px solid #1d9e7540", borderRadius:7, color:"#1d9e75", fontSize:11, padding:"5px 10px", cursor:"pointer" }}>
-                  🧾 Invoice
+                  Invoice
                 </button>
               )}
 
@@ -431,7 +433,7 @@ export default function ProviderBookings() {
                           <div style={{ fontSize:12, color:"#000000" }}>{m.first_name} {m.last_name}</div>
                           <div style={{ fontSize:10, color:"#777777" }}>{m.specialization}</div>
                         </div>
-                        {selectedMechanic===m.id&&<div style={{ marginLeft:"auto", fontSize:14, color:"#8b5cf6" }}>✓</div>}
+                        {selectedMechanic===m.id&&<div style={{ marginLeft:"auto", display:"flex" }}><CheckIcon size={14} color="#8b5cf6"/></div>}
                       </div>
                     ))}
                   </div>
