@@ -88,10 +88,21 @@ export default function CustomerServices() {
   async function checkDateAvailability(date, providerId) {
     if (!providerId || !date) return
     try {
-      const [{ data: avail }, { data: existingBookings }] = await Promise.all([
+      const dow = new Date(date + "T00:00:00").getDay()
+      const [{ data: avail }, { data: existingBookings }, { data: hours }, { data: closure }] = await Promise.all([
         supabase.from("provider_availability").select("*").eq("provider_id", providerId).eq("date", date).maybeSingle(),
-        supabase.from("bookings").select("id").eq("provider_id", providerId).eq("booking_date", date).neq("status", "cancelled")
+        supabase.from("bookings").select("id").eq("provider_id", providerId).eq("booking_date", date).neq("status", "cancelled"),
+        supabase.from("business_hours").select("is_open").eq("provider_id", providerId).eq("day_of_week", dow).maybeSingle(),
+        supabase.from("business_closures").select("reason").eq("provider_id", providerId).eq("closure_date", date).maybeSingle()
       ])
+      if (closure) {
+        setDateAvailability({ available: false, message: closure.reason ? "Closed: " + closure.reason : "Provider is closed on this date" })
+        return
+      }
+      if (hours && hours.is_open === false) {
+        setDateAvailability({ available: false, message: "Provider is closed on this day of the week" })
+        return
+      }
       if (avail?.is_blocked) {
         setDateAvailability({ available: false, message: avail.block_reason || "Provider unavailable on this date" })
         return
@@ -103,7 +114,7 @@ export default function CustomerServices() {
         return
       }
       const slotsLeft = maxBookings != null ? maxBookings - bookedCount : null
-      setDateAvailability({ available: true, message: slotsLeft != null ? `${slotsLeft} slot${slotsLeft!==1?"s":""} available` : "Available" })
+      setDateAvailability({ available: true, message: slotsLeft != null ? slotsLeft + " slot" + (slotsLeft !== 1 ? "s" : "") + " available" : "Available" })
     } catch(e) {
       setDateAvailability(null)
     }
