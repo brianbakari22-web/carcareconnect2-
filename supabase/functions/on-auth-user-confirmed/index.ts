@@ -56,7 +56,8 @@ serve(async (req) => {
         try {
           const { data: refProfile } = await supabase.from("profiles")
             .select("id").eq("referral_code", meta.referred_by.toUpperCase()).maybeSingle()
-          if (refProfile) {
+          const { data: dupRef } = await supabase.from("referrals").select("id").eq("referred_id", user.id).maybeSingle()
+          if (refProfile && refProfile.id !== user.id && !dupRef) {
             await supabase.from("referrals").insert({
               referrer_id: refProfile.id,
               referred_id: user.id,
