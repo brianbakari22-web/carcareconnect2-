@@ -640,40 +640,55 @@ export default function AuthPage() {
           </div>
 
           <div className="au2" style={{ marginBottom:"1.5rem" }}>
+            <style>{".rc-card{position:relative;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .18s ease,box-shadow .18s ease;animation:rcIn .5s ease backwards}.rc-card:hover{transform:translateY(-3px)}.rc-card:active{transform:scale(.97)}.rc-bob{animation:rcBob 3.2s ease-in-out infinite}.rc-ring{position:absolute;inset:0;border-radius:50%;animation:rcRing 2.6s ease-out infinite}@keyframes rcIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}@keyframes rcBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}@keyframes rcRing{0%{transform:scale(1);opacity:.45}100%{transform:scale(1.65);opacity:0}}@media (prefers-reduced-motion:reduce){.rc-card,.rc-bob,.rc-ring{animation:none!important}}"}</style>
             <div style={{ fontSize:11, fontWeight:700, textTransform:"uppercase", letterSpacing:"0.1em", color:"#aaa", marginBottom:"0.75rem" }}>I am a...</div>
-            <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:10 }}>
+            <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:12 }}>
               {[
-                { key:"customer", emoji:"car", label:"Vehicle Owner", desc:"Book services and parts", color:"#e6821e", bg:"#fff8f0", border:"#e6821e25" },
-                { key:"provider", emoji:"wrench", label:"Garage or Shop", desc:"List and earn more", color:"#378add", bg:"#eff6ff", border:"#378add25" },
-                { key:"mechanic", emoji:"gear", label:"Mechanic", desc:"Get jobs assigned", color:"#1d9e75", bg:"#f0fdf4", border:"#1d9e7525" },
-                { key:"driver", emoji:"truck", label:"Driver", desc:"Deliver and earn", color:"#8b5cf6", bg:"#faf5ff", border:"#8b5cf625" },
-              ].map(r=>(
-                <div key={r.key} className="role-pill"
+                { key:"customer", icon:"car", label:"Vehicle Owner", tag:"Book, track, relax.", desc:"Book services and parts", color:"#e6821e", bg:"#fff8f0", border:"#e6821e25" },
+                { key:"provider", icon:"wrench", label:"Garage or Shop", tag:"List. Earn. Grow.", desc:"Reach more customers", color:"#378add", bg:"#eff6ff", border:"#378add25" },
+                { key:"mechanic", icon:"gear", label:"Mechanic", tag:"Get jobs. Get paid.", desc:"Jobs assigned to you", color:"#1d9e75", bg:"#f0fdf4", border:"#1d9e7525" },
+                { key:"driver", icon:"truck", label:"Driver", tag:"Drive. Deliver. Earn.", desc:"Pickups and deliveries", color:"#8b5cf6", bg:"#faf5ff", border:"#8b5cf625" },
+              ].map((r,i)=>(
+                <div key={r.key} className="rc-card"
                   onClick={()=>{ const rr = ROLES.find(x=>x.key===r.key); if(rr?.isSpecial){ window.location.href=rr.specialUrl } else { setSelectedRole(r.key); setBackStep("landing"); setStep("auth"); setMode("signup") } }}
-                  style={{ background:r.bg, border:"1.5px solid "+r.border, borderRadius:16, padding:"1rem", cursor:"pointer", transition:"all 0.18s" }}>
-                  <div style={{ marginBottom:8, display:"flex", justifyContent:"center" }}>
-                  {r.emoji==="car"?<VehicleIcon size={28} color={r.color}/>:
-                   r.emoji==="wrench"?<ServicesIcon size={28} color={r.color}/>:
-                   r.emoji==="gear"?<MechanicIcon size={28} color={r.color}/>:
-                   <DeliveryIcon size={28} color={r.color}/>}
-                </div>
-                  <div style={{ fontFamily:"Syne,sans-serif", fontSize:13, fontWeight:700, color:"#000", marginBottom:3 }}>{r.label}</div>
-                  <div style={{ fontSize:11, color:"#888", lineHeight:1.4 }}>{r.desc}</div>
-                  <div style={{ marginTop:8, fontSize:11, fontWeight:700, color:r.color }}>Join free</div>
+                  style={{ background:"linear-gradient(150deg,"+r.bg+" 0%,#ffffff 100%)", border:"1.5px solid "+r.border, borderRadius:20, padding:"1rem 0.9rem 0.85rem", boxShadow:"0 6px 18px "+r.color+"14", animationDelay:(i*90)+"ms" }}>
+                  <div style={{ position:"absolute", top:-26, right:-26, width:88, height:88, borderRadius:"50%", background:r.color+"12" }}/>
+                  <div style={{ position:"relative", width:54, height:54, marginBottom:12 }}>
+                    <div className="rc-ring" style={{ background:r.color+"33" }}/>
+                    <div className="rc-bob" style={{ position:"relative", width:54, height:54, borderRadius:"50%", background:r.color, display:"flex", alignItems:"center", justifyContent:"center", boxShadow:"0 6px 16px "+r.color+"55", animationDelay:(i*250)+"ms" }}>
+                      {r.icon==="car"?<VehicleIcon size={26} color="#fff"/>:
+                       r.icon==="wrench"?<ServicesIcon size={26} color="#fff"/>:
+                       r.icon==="gear"?<MechanicIcon size={26} color="#fff"/>:
+                       <DeliveryIcon size={26} color="#fff"/>}
+                    </div>
+                  </div>
+                  <div style={{ position:"relative", fontFamily:"Syne,sans-serif", fontSize:14, fontWeight:800, color:"#0f172a" }}>{r.label}</div>
+                  <div style={{ position:"relative", fontSize:11, fontWeight:700, color:r.color, marginTop:2 }}>{r.tag}</div>
+                  <div style={{ position:"relative", fontSize:11, color:"#777", marginTop:6, lineHeight:1.4 }}>{r.desc}</div>
+                  <div style={{ position:"relative", display:"flex", alignItems:"center", justifyContent:"space-between", marginTop:12 }}>
+                    <span style={{ fontSize:12, fontWeight:800, color:r.color }}>Join free</span>
+                    <span style={{ width:24, height:24, borderRadius:"50%", background:r.color, color:"#fff", display:"flex", alignItems:"center", justifyContent:"center", fontSize:13, fontWeight:700 }}>&rarr;</span>
+                  </div>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="au3"
+          <div className="rc-card"
             onClick={()=>{ setSelectedRole("provider"); setForm(f=>({...f,providerType:"parts_dealer"})); setBackStep("landing"); setStep("auth"); setMode("signup") }}
-            style={{ background:"#fefce8", border:"1.5px solid #f59e0b25", borderRadius:14, padding:"0.875rem 1rem", display:"flex", alignItems:"center", gap:12, cursor:"pointer", marginBottom:"1.5rem" }}>
-            <div style={{ flexShrink:0, display:"flex", alignItems:"center" }}><MarketplaceIcon size={28} color="#f59e0b"/></div>
-            <div style={{ flex:1 }}>
-              <div style={{ fontFamily:"Syne,sans-serif", fontSize:13, fontWeight:700, color:"#000" }}>Parts Dealer</div>
-              <div style={{ fontSize:11, color:"#888", marginTop:2 }}>Sell genuine and aftermarket parts online. Keep up to 95%.</div>
+            style={{ background:"linear-gradient(150deg,#fefce8 0%,#ffffff 100%)", border:"1.5px solid #f59e0b25", borderRadius:20, padding:"0.9rem 1rem", display:"flex", alignItems:"center", gap:14, marginBottom:"1.5rem", boxShadow:"0 6px 18px #f59e0b14", animationDelay:"400ms" }}>
+            <div style={{ position:"relative", width:54, height:54, flexShrink:0 }}>
+              <div className="rc-ring" style={{ background:"#f59e0b33" }}/>
+              <div className="rc-bob" style={{ position:"relative", width:54, height:54, borderRadius:"50%", background:"#f59e0b", display:"flex", alignItems:"center", justifyContent:"center", boxShadow:"0 6px 16px #f59e0b55", animationDelay:"600ms" }}>
+                <MarketplaceIcon size={26} color="#fff"/>
+              </div>
             </div>
-            <div style={{ fontSize:13, fontWeight:700, color:"#f59e0b", flexShrink:0 }}>Join</div>
+            <div style={{ flex:1, minWidth:0 }}>
+              <div style={{ fontFamily:"Syne,sans-serif", fontSize:14, fontWeight:800, color:"#0f172a" }}>Parts Dealer</div>
+              <div style={{ fontSize:11, fontWeight:700, color:"#f59e0b", marginTop:2 }}>List parts. Sell more.</div>
+              <div style={{ fontSize:11, color:"#777", marginTop:4, lineHeight:1.4 }}>Sell genuine and aftermarket parts online. Keep up to 95%.</div>
+            </div>
+            <span style={{ width:28, height:28, borderRadius:"50%", background:"#f59e0b", color:"#fff", display:"flex", alignItems:"center", justifyContent:"center", fontSize:14, fontWeight:700, flexShrink:0 }}>&rarr;</span>
           </div>
 
           <div className="au4" style={{ display:"flex", flexDirection:"column", gap:10, marginBottom:"1.5rem" }}>
