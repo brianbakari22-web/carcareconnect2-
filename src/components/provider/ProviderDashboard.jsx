@@ -155,6 +155,11 @@ function ProviderDashboardInner() {
                 Add your business name in Profile so customers can find you
               </div>
             )}
+            {profile&&(profile.latitude==null||profile.longitude==null)&&(
+              <div style={{ fontSize:10, color:"#fff", marginTop:4, background:"rgba(226,75,74,0.9)", borderRadius:20, padding:"2px 10px", display:"inline-block" }}>
+                Set your location in Profile so nearby customers and GO requests can find you
+              </div>
+            )}
           </div>
           {/* Profile photo */}
           <div onClick={()=>fileRef.current?.click()} style={{ width:52, height:52, borderRadius:12, background:"rgba(255,255,255,0.2)", border:"2px solid rgba(255,255,255,0.4)", display:"flex", alignItems:"center", justifyContent:"center", cursor:"pointer", overflow:"hidden", flexShrink:0 }}>
