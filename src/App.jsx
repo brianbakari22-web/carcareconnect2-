@@ -72,6 +72,7 @@ import PublicProviderStorefront from "./components/customer/PublicProviderStoref
 
 import PrivacyPolicy from "./components/legal/PrivacyPolicy"
 import TermsOfService from "./components/legal/TermsOfService"
+import ListYourBusiness from "./components/landing/ListYourBusiness"
 import AdminAuthPage from "./components/auth/AdminAuthPage"
 import ResetPassword from "./components/auth/ResetPassword"
 import Layout from "./components/shared/Layout"
@@ -512,6 +513,7 @@ export default function App() {
               <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="/privacy" element={<PrivacyPolicy />} />
               <Route path="/terms" element={<TermsOfService />} />
+      <Route path="/list-your-business" element={<ListYourBusiness />} />
               <Route path={`/${ADMIN_SECRET}`} element={<AdminAuthPage />} />
               <Route path="/admin-dashboard/*" element={<AdminProtectedRoute><AdminDashboardRouter /></AdminProtectedRoute>} />
               <Route path="/dashboard/*" element={<ProtectedRoute><DashboardRouter /></ProtectedRoute>} />
