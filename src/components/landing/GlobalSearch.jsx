@@ -10,6 +10,21 @@ const GROUPS = [
   { key:"car", label:"Cars", kinds:["listing","new_car"] },
 ]
 
+const CONCEPTS = [
+  { key:"concierge", words:["concierge","pickup","pick up","valet","collect"], title:"Concierge: we collect and return your car", sub:"A verified driver picks up your car, gets it serviced and brings it back.", cta:"Sign in to request" },
+  { key:"driver", words:["driver","delivery","deliver","chauffeur","courier"], title:"Verified drivers for pickups and parts delivery", sub:"GPS-tracked jobs across Nairobi and beyond.", cta:"Sign in to book" },
+  { key:"boda", words:["boda","rider","motorbike","motorcycle"], title:"Boda boda riders: coming soon", sub:"Fast small-parcel and parts runs. Tell us you want it.", cta:"Message us", href:"https://wa.me/254113858966?text=Hi%20CCC%2C%20I%20am%20interested%20in%20boda%20boda%20riders" },
+  { key:"newcar", words:["new car","new cars","showroom","brand new"], title:"New cars from showrooms", sub:"Showroom listings are being added. Dealers can list now.", cta:"Sign in to enquire" },
+  { key:"parts", words:["parts","spares","spare","tyre","tyres","battery","brake","filter"], title:"Parts marketplace", sub:"Genuine and aftermarket parts, delivered by CCC drivers.", cta:"Sign in to order" },
+  { key:"emergency", words:["emergency","breakdown","tow","towing","roadside","stuck"], title:"GO Emergency: help comes to you", sub:"KES 500 callout. A mechanic is sent to your location.", cta:"Sign in to request" },
+]
+
+function conceptMatches(q) {
+  const s = q.trim().toLowerCase()
+  if (s.length < 3) return []
+  return CONCEPTS.filter(c => c.words.some(w => w.startsWith(s) || s.includes(w)))
+}
+
 function ctaLabel(kind) {
   if (kind === "provider" || kind === "service") return "Sign in to book"
   if (kind === "part") return "Sign in to order"
@@ -64,6 +79,7 @@ export default function GlobalSearch({ variant = "web" }) {
 
   const go = () => { window.location.href = "/auth" }
   const showPanel = open && q.trim().length >= 2
+  const concepts = conceptMatches(q)
 
   return (
     <div ref={boxRef} style={{ position:"relative", width:"100%", fontFamily:"DM Sans,sans-serif" }}>
@@ -90,9 +106,24 @@ export default function GlobalSearch({ variant = "web" }) {
 
       {showPanel && (
         <div style={{ position:"absolute", left:0, right:0, top:"calc(100% + 6px)", background:"#fff", border:"1px solid #eee", borderRadius:14, boxShadow:"0 12px 40px rgba(0,0,0,0.14)", maxHeight:"55vh", overflowY:"auto", zIndex:80, textAlign:"left" }}>
+          {!err && concepts.length > 0 && (
+            <div>
+              <div style={{ padding:"10px 16px 4px", fontSize:10, fontWeight:700, textTransform:"uppercase", letterSpacing:"0.1em", color:"#e6821e" }}>Explore</div>
+              {concepts.map(c => (
+                <button key={c.key} onClick={() => (c.href ? window.open(c.href, "_blank") : go())}
+                  style={{ display:"flex", width:"100%", alignItems:"center", gap:10, textAlign:"left", background:"#fffaf5", border:"none", borderTop:"1px solid #f8fafc", padding:"10px 16px", cursor:"pointer", fontFamily:"DM Sans,sans-serif" }}>
+                  <div style={{ flex:1, minWidth:0 }}>
+                    <div style={{ fontSize:14, fontWeight:700, color:"#0f172a" }}>{c.title}</div>
+                    <div style={{ fontSize:11, color:"#94a3b8", marginTop:2, lineHeight:1.5 }}>{c.sub}</div>
+                  </div>
+                  <span style={{ flexShrink:0, fontSize:10, fontWeight:700, color:"#fff", background:"#e6821e", borderRadius:100, padding:"5px 10px", whiteSpace:"nowrap" }}>{c.cta}</span>
+                </button>
+              ))}
+            </div>
+          )}
           {loading && <div style={{ padding:"14px 16px", fontSize:13, color:"#94a3b8" }}>Searching...</div>}
           {!loading && err && <div style={{ padding:"14px 16px", fontSize:13, color:"#b91c1c" }}>Search is unavailable right now. Please try again shortly.</div>}
-          {!loading && !err && searched && rows.length === 0 && (
+          {!loading && !err && searched && rows.length === 0 && concepts.length === 0 && (
             <div style={{ padding:"14px 16px", fontSize:13, color:"#64748b", lineHeight:1.6 }}>No matches yet. Try another word or town. We are adding new providers every week.</div>
           )}
           {!loading && !err && GROUPS.map(g => {
