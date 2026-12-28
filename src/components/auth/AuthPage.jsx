@@ -91,7 +91,7 @@ export default function AuthPage() {
   const redirectTo = searchParams.get("redirect") || "/dashboard"
   const [step, setStep] = useState("landing")
   const [backStep, setBackStep] = useState("landing")
-  const [selectedRole, setSelectedRole] = useState(null)
+  const [selectedRole, setSelectedRole] = useState(null) // skipRoleSignin: sign-in works without a role; signup asks for one
   const [mode, setMode] = useState("signin")
   const [resetSent, setResetSent] = useState(false)
   const [form, setForm] = useState({ email:"", password:"", firstName:"", lastName:"", phone:"", businessName:"", providerType:"garage", driverVehicleType:"car" })
@@ -319,7 +319,7 @@ export default function AuthPage() {
 
           <div style={{ display:"flex", gap:0, marginBottom:"1.5rem", background:"#f0f0f0", borderRadius:9, padding:3 }}>
             {[{k:"signin",l:"Sign in"},{k:"signup",l:"Create account"}].map(m=>(
-              <button key={m.k} onClick={()=>{ setMode(m.k); setAgreed(false) }}
+              <button key={m.k} onClick={()=>{ if(m.k==="signup"&&!selectedRole){ setBackStep("landing"); setStep("role") } setMode(m.k); setAgreed(false) }}
                 style={{ flex:1, padding:"9px", borderRadius:7, border:"none", fontSize:13, cursor:"pointer", fontFamily:"'DM Sans',sans-serif", fontWeight:mode===m.k?600:400, background:mode===m.k?"#ffffff":"transparent", color:mode===m.k?"#000000":"#888", transition:"all 0.15s" }}>
                 {m.l}
               </button>
@@ -481,7 +481,7 @@ export default function AuthPage() {
           <div style={{ textAlign:"center", marginTop:"1.25rem", fontSize:12, color:"#999" }}>
             {mode==="signin"&&(
               <>Don&apos;t have an account?{" "}
-                <button onClick={()=>setMode("signup")} style={{ background:"none", border:"none", color:"#e6821e", cursor:"pointer", fontSize:12, fontFamily:"'DM Sans',sans-serif", padding:0 }}>Create one</button>
+                <button onClick={()=>{ if(!selectedRole){ setBackStep("landing"); setStep("role") } setMode("signup") }} style={{ background:"none", border:"none", color:"#e6821e", cursor:"pointer", fontSize:12, fontFamily:"'DM Sans',sans-serif", padding:0 }}>Create one</button>
               </>
             )}
           </div>
@@ -612,7 +612,7 @@ export default function AuthPage() {
       <nav style={{ display:"flex", justifyContent:"space-between", alignItems:"center", padding:"0 1.25rem", height:58, background:"#fff", borderBottom:"1px solid #f0f0f0", position:"sticky", top:0, zIndex:10 }}>
         <div style={{ fontFamily:"Syne,sans-serif", fontSize:19, fontWeight:800, letterSpacing:"-0.5px" }}>Car<span style={{ color:"#e6821e" }}>Care</span> Connect</div>
         <div style={{ display:"flex", gap:8 }}>
-          <button onClick={()=>{ setStep("role"); setMode("signin") }} style={{ background:"none", border:"1.5px solid #e0e0e0", borderRadius:100, color:"#000", fontSize:13, fontWeight:600, padding:"7px 16px", cursor:"pointer", fontFamily:"DM Sans,sans-serif" }}>Sign in</button>
+          <button onClick={()=>{ setBackStep("landing"); setStep("auth"); setMode("signin") }} style={{ background:"none", border:"1.5px solid #e0e0e0", borderRadius:100, color:"#000", fontSize:13, fontWeight:600, padding:"7px 16px", cursor:"pointer", fontFamily:"DM Sans,sans-serif" }}>Sign in</button>
           <button onClick={()=>{ setStep("role"); setMode("signup") }} style={{ background:"#e6821e", border:"none", borderRadius:100, color:"#fff", fontSize:13, fontWeight:700, padding:"8px 18px", cursor:"pointer", fontFamily:"DM Sans,sans-serif" }}>Get started</button>
         </div>
       </nav>
@@ -696,7 +696,7 @@ export default function AuthPage() {
               style={{ width:"100%", background:"#e6821e", border:"none", borderRadius:14, color:"#fff", fontFamily:"Syne,sans-serif", fontSize:16, fontWeight:800, padding:"16px", cursor:"pointer", boxShadow:"0 4px 20px rgba(230,130,30,0.35)" }}>
               Get started free
             </button>
-            <button onClick={()=>{ setStep("role"); setMode("signin") }}
+            <button onClick={()=>{ setBackStep("landing"); setStep("auth"); setMode("signin") }}
               style={{ width:"100%", background:"#fff", border:"2px solid #e0e0e0", borderRadius:14, color:"#000", fontFamily:"DM Sans,sans-serif", fontSize:14, fontWeight:600, padding:"13px", cursor:"pointer" }}>
               Already have an account? Sign in
             </button>
