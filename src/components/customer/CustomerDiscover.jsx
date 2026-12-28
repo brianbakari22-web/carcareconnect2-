@@ -212,6 +212,8 @@ export default function CustomerDiscover() {
     const closeStr = hours.close_time?.slice(0,5)||"18:00"
     const open = parseInt(openStr.split(":")[0])*60+parseInt(openStr.split(":")[1])
     const close = parseInt(closeStr.split(":")[0])*60+parseInt(closeStr.split(":")[1])
+    const is24h = openStr==="00:00"&&closeStr==="23:59"
+    if (is24h) return { open:true, label:`${t("open")} · ${language==="sw"?"Saa 24":"24 hours"}`, color:"#1d9e75" }
     if (now>=open&&now<=close) return { open:true, label:`${t("open")} · ${language==="sw"?"Inafunga":"Closes"} ${closeStr}`, color:"#1d9e75" }
     if (now<open) return { open:false, label:`${language==="sw"?"Inafungua":"Opens at"} ${openStr}`, color:"#e6821e" }
     return { open:false, label:t("closedNow"), color:"#e24b4a" }
@@ -487,7 +489,7 @@ export default function CustomerDiscover() {
                       {h.day}{isToday?` (${t("today")})` :""}
                     </div>
                     <div style={{ fontSize:12, color:h.is_open?"#000000":"#555" }}>
-                      {h.is_open?`${h.open_time} — ${h.close_time}`:t("closed")}
+                      {h.is_open?(h.open_time==="00:00"&&h.close_time==="23:59"?(language==="sw"?"Saa 24":"Open 24 hours"):`${h.open_time} — ${h.close_time}`):t("closed")}
                     </div>
                   </div>
                 )
