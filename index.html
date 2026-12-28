@@ -5,20 +5,49 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <link rel="apple-touch-icon" href="/logo.svg" />
-    <title>Car Care Connect — Your Car, Our Care, Simplified</title>
-    <meta name="description" content="Kenya premier automotive service platform. Starting in Nairobi, expanding across Kenya. Book trusted mechanics, emergency roadside assistance, car wash, spare parts marketplace. Pay via M-Pesa. Available 24/7." />
-    <meta name="keywords" content="car service Nairobi, mechanic Nairobi, car repair Kenya, roadside assistance Nairobi, garage Nairobi, auto repair Nairobi, car wash Nairobi, spare parts Nairobi, emergency mechanic Nairobi, car service Westlands, car service Kilimani, car service Karen, mobile mechanic Kenya, car parts marketplace Kenya, car service booking Kenya, mechanic Mombasa, car repair Kisumu, garage Nakuru, roadside assistance Kenya, M-Pesa car service" />
+    <title>Car Care Connect | Book Mechanics, Car Wash and Spare Parts in Nairobi, Kenya</title>
+    <meta name="description" content="Book verified garages, car wash and auto electricians in Nairobi. Order genuine spare parts, get 24/7 emergency roadside help and pay with M-Pesa." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://carcareconnect.care/" />
-    <meta property="og:title" content="Car Care Connect — Your Car, Our Care, Simplified" />
-    <meta property="og:description" content="Kenya automotive services platform. Book mechanics, garages, emergency roadside assistance in Nairobi. Expanding to Mombasa, Kisumu, Nakuru and more cities." />
-    <meta property="og:image" content="https://carcareconnect.care/logo.svg" />
     <meta property="og:site_name" content="Car Care Connect" />
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:site" content="@carcareconnect" />
-    <meta property="twitter:title" content="Car Care Connect — #1 Car Service Platform in Nairobi" />
-    <meta property="twitter:description" content="Book trusted mechanics, garages and car wash services in Nairobi. Emergency roadside assistance 24/7. M-Pesa payments accepted." />
-    <meta property="twitter:image" content="https://carcareconnect.care/logo.svg" />
+    <meta property="og:locale" content="en_KE" />
+    <meta property="og:title" content="Car Care Connect | Mechanics, car wash and spare parts in Nairobi" />
+    <meta property="og:description" content="Book verified garages, car wash and auto electricians. Order genuine parts, get 24/7 roadside help and pay with M-Pesa." />
+    <meta property="og:image" content="https://carcareconnect.care/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Car Care Connect: mechanics, car wash and spare parts in Nairobi" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@carcareconnect" />
+    <meta name="twitter:title" content="Car Care Connect | Mechanics, car wash and spare parts in Nairobi" />
+    <meta name="twitter:description" content="Book verified garages, car wash and auto electricians. Order genuine parts, get 24/7 roadside help and pay with M-Pesa." />
+    <meta name="twitter:image" content="https://carcareconnect.care/og-image.png" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://carcareconnect.care/#org",
+          "name": "Car Care Connect",
+          "alternateName": "CCC",
+          "url": "https://carcareconnect.care/",
+          "logo": "https://carcareconnect.care/logo.svg",
+          "email": "carcareconnect254@gmail.com",
+          "telephone": "+254113858966",
+          "areaServed": { "@type": "Country", "name": "Kenya" }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://carcareconnect.care/#website",
+          "url": "https://carcareconnect.care/",
+          "name": "Car Care Connect",
+          "inLanguage": "en-KE",
+          "publisher": { "@id": "https://carcareconnect.care/#org" }
+        }
+      ]
+    }
+    </script>
     <meta name="theme-color" content="#e6821e" />
     <style>html,body,#root{background:#ffffff!important;}</style>
     <meta name="mobile-web-app-capable" content="yes" />
@@ -28,7 +57,7 @@
     <meta name="geo.region" content="KE-30" />
     <meta name="geo.placename" content="Nairobi, Kenya" />
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
     <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
     <script>
       window.OneSignalDeferred = window.OneSignalDeferred || [];
@@ -43,49 +72,6 @@
     </script>
   
   <!-- Schema.org structured data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "AutoRepair",
-    "name": "Car Care Connect",
-    "alternateName": "CCC",
-    "url": "https://carcareconnect.care",
-    "logo": "https://carcareconnect.care/logo.svg",
-    "image": "https://carcareconnect.care/logo.svg",
-    "description": "Nairobi premier automotive service platform. Book car services, emergency roadside assistance, concierge vehicle delivery, and buy/sell vehicles. Available 24/7.",
-    "telephone": "+254113858966",
-    "email": "carcareconnect254@gmail.com",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Nairobi",
-      "addressCountry": "KE"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": -1.2921,
-      "longitude": 36.8219
-    },
-    "openingHours": "Mo-Su 00:00-24:00",
-    "areaServed": [
-      { "@type": "City", "name": "Nairobi", "containedInPlace": { "@type": "Country", "name": "Kenya" } },
-      { "@type": "State", "name": "Nairobi County" },
-      { "@type": "Country", "name": "Kenya" }
-    ],
-    "sameAs": [],
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "Automotive Services",
-      "itemListElement": [
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Car Service Booking" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Emergency Roadside Assistance" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Concierge Vehicle Delivery" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Auto Parts Marketplace" } }
-      ]
-    },
-    "applicationCategory": "AutomotiveApplication",
-    "operatingSystem": "Android, Web"
-  }
-  </script>
 
   <!-- Mobile app meta -->
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -100,9 +86,6 @@
   <meta name="category" content="automotive, car services, Kenya" />
 
   <!-- Twitter upgrade -->
-  <meta property="twitter:title" content="Car Care Connect — Your Car, Our Care, Simplified" />
-  <meta property="twitter:description" content="Nairobi premier automotive service platform. Book car services, emergency roadside assistance, concierge vehicle delivery." />
-  <meta property="twitter:site" content="@carcareconnect" />
 
   <!-- Canonical -->
   <link rel="canonical" href="https://carcareconnect.care/" />
@@ -116,34 +99,6 @@
     });
   </script>
   
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "How do I book a mechanic in Nairobi?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Download the Car Care Connect app or visit carcareconnect.care. Search for mechanics near you, choose a service, and pay via M-Pesa. A verified mechanic will be at your location." }
-      },
-      {
-        "@type": "Question", 
-        "name": "Is Car Care Connect available outside Nairobi?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Car Care Connect is launching in Nairobi and expanding to Mombasa, Kisumu, Nakuru, Eldoret and other major Kenyan cities. We cover all major Nairobi suburbs including Westlands, Kilimani, Karen, Langata, Eastleigh, Ruaka and more." }
-      },
-      {
-        "@type": "Question",
-        "name": "How do I pay for car services on Car Care Connect?",
-        "acceptedAnswer": { "@type": "Answer", "text": "All payments on Car Care Connect are made via M-Pesa. You receive an STK push on your phone, enter your PIN, and payment is confirmed instantly." }
-      },
-      {
-        "@type": "Question",
-        "name": "What is GO Service?",
-        "acceptedAnswer": { "@type": "Answer", "text": "GO Service is Car Care Connect emergency roadside assistance. A mechanic is dispatched to your location within 15 minutes for breakdowns, flat tyres, battery issues and more. Available 24/7 in Nairobi." }
-      }
-    ]
-  }
-  </script>
 </head>
   <body>
     <script>
