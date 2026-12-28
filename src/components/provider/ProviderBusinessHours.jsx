@@ -22,6 +22,7 @@ const PRESETS = [
   { label:"Mon–Sat", icon:"bookings", apply:(hours)=>hours.map((d,i)=>({...d,is_open:i>=1&&i<=6,open_time:"08:00",close_time:"18:00"})) },
   { label:"7 Days", icon:"7days", apply:(hours)=>hours.map(d=>({...d,is_open:true,open_time:"08:00",close_time:"18:00"})) },
   { label:"Half day", icon:"halfday", apply:(hours)=>hours.map((d,i)=>({...d,is_open:i>=1&&i<=6,open_time:"08:00",close_time:"13:00"})) },
+  { label:"24 Hours", icon:"halfday", apply:(hours)=>hours.map(d=>({...d,is_open:true,open_time:"00:00",close_time:"23:59"})) },
 ]
 
 export default function ProviderBusinessHours() {
@@ -55,6 +56,10 @@ export default function ProviderBusinessHours() {
     setHours(h => h.map((d,i) => i===dayIndex ? {...d, [field]:value} : d))
   }
 
+  function toggle24(dayIndex) {
+    setHours(h => h.map((d,i) => i===dayIndex ? (d.open_time==="00:00"&&d.close_time==="23:59" ? {...d,open_time:"08:00",close_time:"18:00"} : {...d,open_time:"00:00",close_time:"23:59"}) : d))
+  }
+
   function applyPreset(preset) {
     setHours(preset.apply(hours))
     toast.success("Preset applied — tap Save to confirm")
@@ -62,6 +67,8 @@ export default function ProviderBusinessHours() {
 
   async function saveHours(e) {
     e.preventDefault()
+    const bad = hours.find(d => d.is_open && d.close_time <= d.open_time)
+    if (bad) { toast.error(bad.day_name + ": closing time must be after opening time. For all-day opening use Open 24 hours."); return }
     setSaving(true)
     try {
       for (const day of hours) {
@@ -157,7 +164,7 @@ export default function ProviderBusinessHours() {
                   <div style={{ flex:1, minWidth:0 }}>
                     <div style={{ fontSize:13, fontWeight:day.is_open?700:400, color:day.is_open?"#000":"#999", marginBottom:2 }}>{day.day_name}</div>
                     {day.is_open&&(
-                      <div style={{ fontSize:11, color:"#378add" }}>{day.open_time} – {day.close_time}</div>
+                      <div style={{ fontSize:11, color:"#378add" }}>{day.open_time==="00:00"&&day.close_time==="23:59" ? "Open 24 hours" : day.open_time + " – " + day.close_time}</div>
                     )}
                     {!day.is_open&&<div style={{ fontSize:11, color:"#bbb" }}>Closed</div>}
                   </div>
@@ -171,6 +178,11 @@ export default function ProviderBusinessHours() {
                 </div>
                 {/* Time inputs - shown when open */}
                 {day.is_open&&(
+                  <div style={{ paddingLeft:48, marginTop:8 }}>
+                    <button type="button" onClick={()=>toggle24(i)} style={{ background:"#f0f7ff", border:"1px solid #378add30", borderRadius:8, color:"#378add", fontSize:11, fontWeight:600, padding:"5px 12px", cursor:"pointer" }}>{day.open_time==="00:00"&&day.close_time==="23:59" ? "Set custom hours" : "Open 24 hours"}</button>
+                  </div>
+                )}
+                {day.is_open&&!(day.open_time==="00:00"&&day.close_time==="23:59")&&(
                   <div style={{ display:"flex", alignItems:"center", gap:8, marginTop:10, paddingLeft:48 }}>
                     <div style={{ flex:1 }}>
                       <div style={{ fontSize:10, color:"#888", marginBottom:3 }}>Opens</div>
