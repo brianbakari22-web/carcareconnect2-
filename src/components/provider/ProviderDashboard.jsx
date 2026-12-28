@@ -142,7 +142,12 @@ function ProviderDashboardInner() {
             </div>
             {profile?.is_verified&&(
               <div style={{ fontSize:10, color:"#fff", marginTop:4, background:"rgba(255,255,255,0.2)", borderRadius:20, padding:"2px 10px", display:"inline-block" }}>
-                ✓ Verified
+                Verified
+              </div>
+            )}
+            {profile&&!profile.is_verified&&(
+              <div style={{ fontSize:10, color:"#fff", marginTop:4, background:profile.verification_status==="rejected"?"rgba(226,75,74,0.9)":"rgba(0,0,0,0.25)", borderRadius:20, padding:"2px 10px", display:"inline-block" }}>
+                {profile.verification_status==="rejected" ? "Verification not approved" + (profile.verification_notes ? ": " + profile.verification_notes : "") : "Pending review. We will notify you when it is done."}
               </div>
             )}
           </div>

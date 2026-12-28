@@ -102,7 +102,8 @@ export default function AdminProviders() {
     toast.success(is_active?"Provider suspended":"Provider activated")
   }
 
-  const filtered = providers.filter(p=>
+  const waitSort = (a,b) => { const wa = (!a.is_verified && a.verification_status!=="rejected") ? 0 : 1; const wb = (!b.is_verified && b.verification_status!=="rejected") ? 0 : 1; if (wa!==wb) return wa-wb; if (wa===0) return (new Date(a.created_at||0)) - (new Date(b.created_at||0)); return 0 }
+  const filtered = [...providers].sort(waitSort).filter(p=>
     (typeFilter==="all"||p.provider_type===typeFilter) &&
     `${p.first_name} ${p.last_name} ${p.business_name||""} ${p.city||""}`.toLowerCase().includes(search.toLowerCase())
   )
@@ -146,6 +147,7 @@ export default function AdminProviders() {
                 {p.is_verified&&<span style={{ fontSize:10, color:"#1d9e75", background:"#f0fdf4", padding:"1px 6px", borderRadius:10 }}>✓ Verified</span>}
                 {!p.is_verified&&p.verification_status==="rejected"&&<span style={{ fontSize:10, color:"#e24b4a", background:"#fff5f5", padding:"1px 6px", borderRadius:10 }}>Rejected</span>}
                 {!p.is_verified&&p.verification_status==="pending"&&<span style={{ fontSize:10, color:"#e6821e", background:"#fff8f0", padding:"1px 6px", borderRadius:10 }}>Pending review</span>}
+                {!p.is_verified&&p.verification_status!=="rejected"&&p.created_at&&(()=>{ const d = Math.floor((Date.now()-new Date(p.created_at))/86400000); return <span style={{ fontSize:10, color:d>=2?"#e24b4a":"#888", background:d>=2?"#fff5f5":"#f4f4f4", padding:"1px 6px", borderRadius:10 }}>Waiting {d} {d===1?"day":"days"}</span> })()}
                 {!p.is_active&&<span style={{ fontSize:10, color:"#e24b4a", background:"#fff5f5", padding:"1px 6px", borderRadius:10 }}>Suspended</span>}
                 {p.provider_type&&<span style={{ fontSize:10, color:"#8b5cf6", background:"#f5f3ff", padding:"1px 6px", borderRadius:10 }}>{p.provider_type.replace(/_/g," ")}</span>}
               </div>
