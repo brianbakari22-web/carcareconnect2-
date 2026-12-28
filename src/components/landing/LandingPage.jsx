@@ -7,7 +7,7 @@ const NAV_LINKS = ["Services", "Marketplace", "Providers", "GO Service", "FAQ"]
 
 const ROLES = [
   { key:"customer", icon:"vehicle", title:"Vehicle Owners", tagline:"Book, track, relax.", desc:"Find verified mechanics near you, get 24/7 emergency help, order genuine parts and track every job live.", color:"#e6821e", bg:"#fff8f0", border:"#e6821e25", img:"https://images.unsplash.com/photo-1611448746128-7c39e03b71e4?w=600&q=80", cta:"Book a service", path:"/auth", perks:["Verified mechanics","Live GPS tracking","M-Pesa payments","Service guarantee"] },
-  { key:"provider", icon:"services", title:"Garages and Shops", tagline:"List. Earn. Grow.", desc:"Reach vehicle owners looking for services near them. Manage bookings, dispatch mechanics and receive instant payments.", color:"#378add", bg:"#eff6ff", border:"#378add25", img:"https://images.unsplash.com/photo-1551522435-b2347f669045?w=600&q=80", cta:"List your business", path:"/auth", perks:["Keep up to 95%","Free to register","Real-time bookings","Mechanic management"] },
+  { key:"provider", icon:"services", title:"Garages and Shops", tagline:"List. Earn. Grow.", desc:"Reach vehicle owners looking for services near them. Manage bookings, dispatch mechanics and receive payments.", color:"#378add", bg:"#eff6ff", border:"#378add25", img:"https://images.unsplash.com/photo-1551522435-b2347f669045?w=600&q=80", cta:"List your business", path:"/auth", perks:["Keep up to 95%","Free to register","Real-time bookings","Mechanic management"] },
   { key:"mechanic", icon:"settings", title:"Mechanics", tagline:"Get jobs. Get paid.", desc:"Receive job assignments from your garage, track your earnings, upload before and after photos and grow your reputation.", color:"#1d9e75", bg:"#f0fdf4", border:"#1d9e7525", img:"https://images.unsplash.com/photo-1702146713858-8e7d1cc29fe8?w=600&q=80", cta:"Join as mechanic", path:"/mechanic-login", perks:["Assigned jobs","Earnings dashboard","Photo documentation","Parts requests"] },
   { key:"driver", icon:"driver", title:"Drivers", tagline:"Drive. Deliver. Earn.", desc:"Accept vehicle pickup and parts delivery jobs across Kenya. GPS-guided routes, earnings tracking and a PANIC button for safety.", color:"#8b5cf6", bg:"#faf5ff", border:"#8b5cf625", img:"https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=600&q=80", cta:"Become a driver", path:"/auth", perks:["Earn per delivery","GPS navigation","PANIC button","Performance tracking"] },
   { key:"dealer", icon:"marketplace", title:"Parts Dealers", tagline:"List parts. Sell more.", desc:"Sell genuine and aftermarket parts online. Manage inventory, fulfill orders and reach mechanics and vehicle owners across Kenya.", color:"#f59e0b", bg:"#fefce8", border:"#f59e0b25", img:"https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=600&q=80", cta:"List your parts", path:"/auth", perks:["Keep 95%","Inventory management","Order fulfillment","Delivery network"] },
@@ -360,7 +360,7 @@ export default function LandingPage() {
           <div style={{ maxWidth:520 }}>
             <span style={{ display:"inline-block",background:"#e24b4a",borderRadius:8,padding:"4px 12px",fontSize:10,fontWeight:700,color:"#fff",marginBottom:16,letterSpacing:"0.08em" }}>GO SERVICE 24/7 EMERGENCY</span>
             <h2 style={{ fontFamily:"Syne,sans-serif",fontSize:"clamp(28px,4vw,48px)",fontWeight:800,color:"#fff",marginBottom:16,lineHeight:1.08 }}>Broke down anywhere in Kenya? We come to you.</h2>
-            <p style={{ fontSize:15,color:"rgba(255,255,255,0.8)",lineHeight:1.75,marginBottom:"1.5rem" }}>A certified mechanic is dispatched within 15 minutes of your request. Highway, town centre, or home — we come to you across Kenya. Just KES 500 callout fee.</p>
+            <p style={{ fontSize:15,color:"rgba(255,255,255,0.8)",lineHeight:1.75,marginBottom:"1.5rem" }}>A nearby mechanic is dispatched to your location when you request help. Highway, town centre, or home — we come to you across Kenya. Just KES 500 callout fee.</p>
             <div style={{ display:"flex",gap:8,flexWrap:"wrap",marginBottom:"1.75rem" }}>
               {["Flat tyre","Dead battery","Out of fuel","Overheating","Towing"].map(t=>(
                 <span key={t} style={{ background:"rgba(255,255,255,0.1)",border:"1px solid rgba(255,255,255,0.2)",borderRadius:100,padding:"6px 14px",fontSize:12,color:"rgba(255,255,255,0.9)" }}>{t}</span>
@@ -422,11 +422,10 @@ export default function LandingPage() {
                 ))}
               </div>
               <h3 style={{ fontFamily:"Syne,sans-serif",fontSize:"clamp(22px,3vw,34px)",fontWeight:800,color:"#0f172a",marginBottom:"0.75rem",letterSpacing:"-0.5px" }}>
-                Verified providers across Kenya,<br/>ready to serve you.
+                Verified providers near you,<br/>ready to serve you.
               </h3>
               <p style={{ fontSize:15,color:"#64748b",lineHeight:1.75,maxWidth:500,margin:"0 auto 2rem" }}>
-                From Nairobi to Mombasa, Kisumu to Eldoret — sign up to discover mechanics,
-                garages, parts dealers, car washes and more near you. Real providers. Real reviews.
+                We are starting in Nairobi and the towns around it. Sign up to discover mechanics, garages, parts dealers and car washes near you.
               </p>
               <div style={{ display:"flex",gap:10,justifyContent:"center",flexWrap:"wrap",marginBottom:"2rem",flexDirection:isMobile?"column":"row",alignItems:"center" }}>
                 <button style={{ ...BP,width:isMobile?"100%":"auto" }} onClick={()=>nav("/auth")}>Discover providers near me</button>
@@ -452,7 +451,7 @@ export default function LandingPage() {
           </div>
           <div style={{ display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:0,position:"relative" }}>
             <div style={{ position:"absolute",top:36,left:"16.66%",right:"16.66%",height:2,background:"#e6821e",zIndex:0,opacity:0.2 }}/>
-            {[{n:"01",icon:"profile",title:"Create your account",desc:"Sign up free in under 2 minutes. Choose your role - customer, provider, driver or dealer."},{n:"02",icon:"settings",title:"Set up your profile",desc:"Add your services, inventory or vehicle details. Our team reviews and verifies your profile before you go live."},{n:"03",icon:"wallet",title:"Start trading",desc:"Book services, receive jobs, sell parts or deliver - and get paid via M-Pesa instantly."}].map((s,i)=>(
+            {[{n:"01",icon:"profile",title:"Create your account",desc:"Sign up free in under 2 minutes. Choose your role - customer, provider, driver or dealer."},{n:"02",icon:"settings",title:"Set up your profile",desc:"Add your services, inventory or vehicle details. Our team reviews and verifies your profile before you go live."},{n:"03",icon:"wallet",title:"Start trading",desc:"Book services, receive jobs, sell parts or deliver - and get paid via M-Pesa."}].map((s,i)=>(
               <div key={s.n} style={{ textAlign:"center",padding:"0 1.5rem",position:"relative",zIndex:1 }}>
                 <div style={{ width:72,height:72,borderRadius:"50%",background:i===0?"#e6821e":"#fff",border:"2px solid "+(i===0?"#e6821e":"#e0e0e0"),display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 1.5rem",boxShadow:i===0?"0 4px 20px rgba(230,130,30,0.3)":"none",color:i===0?"#fff":"#0f172a" }}>{s.icon==="vehicle"?<VehicleIcon size={28} color="currentColor"/>:
                  s.icon==="services"?<ServicesIcon size={28} color="currentColor"/>:
