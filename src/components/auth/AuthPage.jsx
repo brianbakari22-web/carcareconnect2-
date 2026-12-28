@@ -635,7 +635,7 @@ export default function AuthPage() {
               One app.<br/><em style={{ color:"#e6821e", fontStyle:"normal" }}>Every car need.</em>
             </h1>
             <p style={{ fontSize:14, color:"#64748b", lineHeight:1.7 }}>
-              Book verified mechanics, order genuine parts, get 24/7 emergency help and more.
+              Book verified mechanics, order genuine parts, get emergency roadside help and more.
             </p>
           </div>
 
@@ -716,7 +716,7 @@ export default function AuthPage() {
               <span style={{ fontFamily:"Syne,sans-serif", fontSize:13, fontWeight:800, color:"#fff" }}>GO</span>
             </div>
             <div>
-              <div style={{ fontFamily:"Syne,sans-serif", fontSize:13, fontWeight:700, color:"#000" }}>GO Service 24/7 Emergency</div>
+              <div style={{ fontFamily:"Syne,sans-serif", fontSize:13, fontWeight:700, color:"#000" }}>GO Service Emergency Roadside Help</div>
               <div style={{ fontSize:11, color:"#888", marginTop:2 }}>Broke down? Mechanic to your GPS in under 15 min. KES 500 callout.</div>
             </div>
           </div>

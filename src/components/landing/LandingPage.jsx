@@ -1,3 +1,4 @@
+import EarlyAccessForm from "./EarlyAccessForm"
 import { useState, useEffect } from "react"
 import { supabase } from "../../lib/supabase"
 import GlobalSearch from "./GlobalSearch"
@@ -6,7 +7,7 @@ import { VehicleIcon, ServicesIcon, SettingsIcon, TruckDriverIcon, MarketplaceIc
 const NAV_LINKS = ["Services", "Marketplace", "Providers", "GO Service", "FAQ"]
 
 const ROLES = [
-  { key:"customer", icon:"vehicle", title:"Vehicle Owners", tagline:"Book, track, relax.", desc:"Find verified mechanics near you, get 24/7 emergency help, order genuine parts and track every job live.", color:"#e6821e", bg:"#fff8f0", border:"#e6821e25", img:"https://images.unsplash.com/photo-1611448746128-7c39e03b71e4?w=600&q=80", cta:"Book a service", path:"/auth", perks:["Verified mechanics","Live GPS tracking","M-Pesa payments","Service guarantee"] },
+  { key:"customer", icon:"vehicle", title:"Vehicle Owners", tagline:"Book, track, relax.", desc:"Find verified mechanics near you, get emergency roadside help, order genuine parts and track every job live.", color:"#e6821e", bg:"#fff8f0", border:"#e6821e25", img:"https://images.unsplash.com/photo-1611448746128-7c39e03b71e4?w=600&q=80", cta:"Book a service", path:"/auth", perks:["Verified mechanics","Live GPS tracking","M-Pesa payments","Service guarantee"] },
   { key:"provider", icon:"services", title:"Garages and Shops", tagline:"List. Earn. Grow.", desc:"Reach vehicle owners looking for services near them. Manage bookings, dispatch mechanics and receive payments.", color:"#378add", bg:"#eff6ff", border:"#378add25", img:"https://images.unsplash.com/photo-1551522435-b2347f669045?w=600&q=80", cta:"List your business", path:"/auth", perks:["Keep up to 95%","Free to register","Real-time bookings","Mechanic management"] },
   { key:"mechanic", icon:"settings", title:"Mechanics", tagline:"Get jobs. Get paid.", desc:"Receive job assignments from your garage, track your earnings, upload before and after photos and grow your reputation.", color:"#1d9e75", bg:"#f0fdf4", border:"#1d9e7525", img:"https://images.unsplash.com/photo-1702146713858-8e7d1cc29fe8?w=600&q=80", cta:"Join as mechanic", path:"/mechanic-login", perks:["Assigned jobs","Earnings dashboard","Photo documentation","Parts requests"] },
   { key:"driver", icon:"driver", title:"Drivers", tagline:"Drive. Deliver. Earn.", desc:"Accept vehicle pickup and parts delivery jobs across Kenya. GPS-guided routes, earnings tracking and a PANIC button for safety.", color:"#8b5cf6", bg:"#faf5ff", border:"#8b5cf625", img:"https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=600&q=80", cta:"Become a driver", path:"/auth", perks:["Earn per delivery","GPS navigation","PANIC button","Performance tracking"] },
@@ -15,7 +16,7 @@ const ROLES = [
 
 const SERVICES = [
   { icon:"services", name:"Mechanic booking", desc:"Verified garages near you" },
-  { icon:"emergency", name:"GO Emergency", desc:"24/7 roadside help" },
+  { icon:"emergency", name:"GO Emergency", desc:"Emergency roadside help" },
   { icon:"vehicle", name:"Concierge", desc:"Car pickup and return" },
   { icon:"marketplace", name:"Parts marketplace", desc:"Genuine parts delivered" },
   { icon:"discover", name:"Car wash", desc:"Book a wash near you" },
@@ -30,12 +31,12 @@ const SERVICES = [
 
 const FAQS = [
   { q:"How do I book a service?", a:"Search for a provider near you, select a service, pick a time and confirm. You will receive a notification once the provider confirms your booking." },
-  { q:"What is GO Service?", a:"GO Service is 24/7 emergency roadside assistance. A certified mechanic comes to your exact GPS location when your car breaks down anywhere in Kenya. Just KES 500 callout fee." },
-  { q:"Is payment secure?", a:"All payments are processed securely via M-Pesa (Daraja API) · CBK Regulated - regulated by the Central Bank of Kenya." },
+  { q:"What is GO Service?", a:"GO Service is emergency roadside assistance. A nearby mechanic is sent to your GPS location when your car breaks down. A callout fee applies." },
+  { q:"Is payment secure?", a:"Payments are made through M-Pesa, so you confirm each payment on your own phone." },
   { q:"How do I register my business?", a:"Sign up, choose your business type and add your services or inventory. Our team verifies your profile before you go live. Registration is completely free." },
   { q:"How do mechanics get jobs?", a:"Mechanics are assigned jobs by their garage manager through the CCC platform. They receive real-time notifications and can track earnings from their own dashboard." },
   { q:"Can I track my mechanic?", a:"Yes. Once your booking is confirmed you can track your mechanic or driver live on the map inside the app in real time." },
-  { q:"How does parts delivery work?", a:"Browse the parts marketplace, pay via M-Pesa or card, choose pickup or delivery. CCC drivers deliver parts across Kenya." },
+  { q:"How does parts delivery work?", a:"Browse the parts marketplace, pay via M-Pesa or card, choose pickup or delivery. CCC drivers deliver parts in the areas we serve." },
   { q:"What is the Service Guarantee?", a:"If you are not satisfied with a completed service, file a claim within 7 days. We investigate and issue a full service voucher if the claim is approved." },
 ]
 
@@ -358,9 +359,9 @@ export default function LandingPage() {
         <div style={{ position:"absolute",inset:0,background:"linear-gradient(to right,rgba(0,0,0,0.88) 0%,rgba(0,0,0,0.4) 55%,rgba(0,0,0,0) 100%)" }}/>
         <div style={{ position:"absolute",inset:0,display:"flex",alignItems:"center",padding:"2rem 2rem" }}>
           <div style={{ maxWidth:520 }}>
-            <span style={{ display:"inline-block",background:"#e24b4a",borderRadius:8,padding:"4px 12px",fontSize:10,fontWeight:700,color:"#fff",marginBottom:16,letterSpacing:"0.08em" }}>GO SERVICE 24/7 EMERGENCY</span>
-            <h2 style={{ fontFamily:"Syne,sans-serif",fontSize:"clamp(28px,4vw,48px)",fontWeight:800,color:"#fff",marginBottom:16,lineHeight:1.08 }}>Broke down anywhere in Kenya? We come to you.</h2>
-            <p style={{ fontSize:15,color:"rgba(255,255,255,0.8)",lineHeight:1.75,marginBottom:"1.5rem" }}>A nearby mechanic is dispatched to your location when you request help. Highway, town centre, or home — we come to you across Kenya. Just KES 500 callout fee.</p>
+            <span style={{ display:"inline-block",background:"#e24b4a",borderRadius:8,padding:"4px 12px",fontSize:10,fontWeight:700,color:"#fff",marginBottom:16,letterSpacing:"0.08em" }}>GO SERVICE EMERGENCY ROADSIDE HELP</span>
+            <h2 style={{ fontFamily:"Syne,sans-serif",fontSize:"clamp(28px,4vw,48px)",fontWeight:800,color:"#fff",marginBottom:16,lineHeight:1.08 }}>Broke down? We come to you.</h2>
+            <p style={{ fontSize:15,color:"rgba(255,255,255,0.8)",lineHeight:1.75,marginBottom:"1.5rem" }}>A nearby mechanic is dispatched to your location when you request help. Highway, town centre, or home — we send the nearest mechanic. A callout fee applies.</p>
             <div style={{ display:"flex",gap:8,flexWrap:"wrap",marginBottom:"1.75rem" }}>
               {["Flat tyre","Dead battery","Out of fuel","Overheating","Towing"].map(t=>(
                 <span key={t} style={{ background:"rgba(255,255,255,0.1)",border:"1px solid rgba(255,255,255,0.2)",borderRadius:100,padding:"6px 14px",fontSize:12,color:"rgba(255,255,255,0.9)" }}>{t}</span>
@@ -514,16 +515,9 @@ export default function LandingPage() {
           <h2 style={{ fontFamily:"Syne,sans-serif",fontSize:"clamp(28px,5vw,44px)",fontWeight:800,color:"#fff",marginBottom:"1rem",lineHeight:1.1 }}>
             Get the CCC app.<br/><span style={{ color:"#e6821e" }}>Kenya marketplace in your pocket.</span>
           </h2>
-          <p style={{ fontSize:14,color:"#64748b",marginBottom:"2rem",lineHeight:1.75 }}>Free to download. Available 24/7. For every role. No subscription required.</p>
+          <p style={{ fontSize:14,color:"#64748b",marginBottom:"2rem",lineHeight:1.75 }}>The Android app is in early testing. Leave your email and we will add you as a tester. For every role. No subscription required.</p>
           <div style={{ display:"flex",gap:10,justifyContent:"center",flexWrap:"wrap" }}>
-            <a href="https://play.google.com/store/apps/details?id=care.carcareconnect.app" target="_blank" rel="noopener noreferrer"
-              style={{ background:"#1a1a1a",border:"1px solid #2a2a2a",borderRadius:14,padding:"12px 20px",display:"flex",alignItems:"center",gap:10,textDecoration:"none" }}>
-              <svg width="22" height="22" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M48 59.49v393a4.33 4.33 0 007.37 3.07L274 256 55.37 56.42A4.33 4.33 0 0048 59.49z" fill="#32bbff"/><path d="M340.43 192.31L288.33 240l-13.87 13.5L274 256l.46.5 13.87 13.5 52.1 47.69 57.75-33.35c16.55-9.56 16.55-25.06 0-34.62z" fill="#ffbc00"/><path d="M288.33 240L55.37 56.42A4.27 4.27 0 0049 57l239 219z" fill="#00e676"/><path d="M49 455a4.27 4.27 0 006.37.58L288.33 272l-39-36z" fill="#ff3d00"/></svg>
-              <div style={{ textAlign:"left" }}>
-                <div style={{ fontSize:9,color:"#888" }}>Get it on</div>
-                <div style={{ fontSize:13,color:"#fff",fontWeight:700 }}>Google Play</div>
-              </div>
-            </a>
+            <EarlyAccessForm />
             <a href="https://wa.me/254113858966" target="_blank" rel="noopener noreferrer"
               style={{ background:"#25d366",borderRadius:14,padding:"12px 20px",display:"flex",alignItems:"center",gap:10,textDecoration:"none" }}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.118 1.528 5.856L0 24l6.335-1.506A11.955 11.955 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.371l-.359-.214-3.72.885.916-3.618-.235-.372A9.818 9.818 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>

@@ -3,7 +3,7 @@ import { useState, useEffect, useRef } from "react"
 import GlobalSearch from "./GlobalSearch"
 
 const ROLES = [
-  { key:"customer", emoji:"vehicle", label:"Customers", title:"Vehicle Owners", tagline:"Book, track & relax.", desc:"Find verified mechanics near you, get 24/7 emergency help, order genuine parts all from your phone.", color:"#e6821e", bg:"#fff8f0", border:"#e6821e25", img:"https://images.unsplash.com/photo-1611448746128-7c39e03b71e4?w=700&q=85", actions:["Book a mechanic","GO Emergency","Order parts","Track my car"], path:"/auth" },
+  { key:"customer", emoji:"vehicle", label:"Customers", title:"Vehicle Owners", tagline:"Book, track & relax.", desc:"Find verified mechanics near you, get emergency roadside help, order genuine parts all from your phone.", color:"#e6821e", bg:"#fff8f0", border:"#e6821e25", img:"https://images.unsplash.com/photo-1611448746128-7c39e03b71e4?w=700&q=85", actions:["Book a mechanic","GO Emergency","Order parts","Track my car"], path:"/auth" },
   { key:"provider", emoji:"services", label:"Garages", title:"Garages and Shops", tagline:"List. Earn. Grow.", desc:"Reach vehicle owners looking for services near them. Manage bookings, dispatch mechanics and get paid instantly.", color:"#378add", bg:"#eff6ff", border:"#378add25", img:"https://images.unsplash.com/photo-1551522435-b2347f669045?w=700&q=85", actions:["Manage bookings","View earnings","GO requests","Manage mechanics"], path:"/auth" },
   { key:"mechanic", emoji:"mechanic", label:"Mechanics", title:"Mechanics", tagline:"Get jobs. Get paid.", desc:"Get job assignments from your garage, track earnings, upload service photos and grow your reputation.", color:"#1d9e75", bg:"#f0fdf4", border:"#1d9e7525", img:"https://images.unsplash.com/photo-1702146713858-8e7d1cc29fe8?w=700&q=85", actions:["View assigned jobs","Track earnings","Request parts","Service photos"], path:"/mechanic-login" },
   { key:"driver", emoji:"drivers", label:"Drivers", title:"Drivers", tagline:"Drive. Deliver. Earn.", desc:"Accept vehicle pickup and parts delivery jobs across Kenya. GPS routes, earnings dashboard and a PANIC button.", color:"#8b5cf6", bg:"#faf5ff", border:"#8b5cf625", img:"https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=700&q=85", actions:["Available jobs","Active delivery","My earnings","Performance"], path:"/auth" },
@@ -218,7 +218,7 @@ export default function AppHomePage() {
           <div style={{ position:"absolute", inset:0, display:"flex", alignItems:"center", padding:"1rem 1.25rem", gap:14 }}>
             <div style={{ width:54, height:54, borderRadius:14, background:"rgba(255,255,255,0.18)", border:"2px solid rgba(255,255,255,0.35)", display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", flexShrink:0 }}>
               <span style={{ fontFamily:"Syne,sans-serif", fontSize:17, fontWeight:800, color:"#fff", lineHeight:1 }}>GO</span>
-              <span style={{ fontSize:9, color:"rgba(255,255,255,0.8)", fontWeight:700, marginTop:2 }}>24/7</span>
+              <span style={{ fontSize:9, color:"rgba(255,255,255,0.8)", fontWeight:700, marginTop:2 }}>GO</span>
             </div>
             <div style={{ flex:1 }}>
               <div style={{ fontSize:10, fontWeight:700, color:"rgba(255,255,255,0.75)", textTransform:"uppercase", letterSpacing:"0.08em", marginBottom:4 }}>Emergency Service</div>
@@ -294,7 +294,7 @@ export default function AppHomePage() {
           <div style={{ position:"absolute", bottom:-36, left:-24, width:130, height:130, borderRadius:"50%", background:"rgba(255,255,255,0.05)" }}/>
           <div style={{ position:"relative", zIndex:1 }}>
             <div style={{ fontFamily:"Syne,sans-serif", fontSize:19, fontWeight:800, color:"#fff", marginBottom:6, lineHeight:1.2 }}>Join Kenya automotive marketplace.</div>
-            <div style={{ fontSize:12, color:"rgba(255,255,255,0.85)", marginBottom:"1.25rem", lineHeight:1.65 }}>Free to join. No subscriptions. Available 24/7 across Kenya.</div>
+            <div style={{ fontSize:12, color:"rgba(255,255,255,0.85)", marginBottom:"1.25rem", lineHeight:1.65 }}>Free to join. No subscriptions. Starting in Nairobi.</div>
             <button onClick={()=>nav("/auth")} style={{ width:"100%", background:"#fff", border:"none", borderRadius:12, color:"#e6821e", fontFamily:"Syne,sans-serif", fontSize:15, fontWeight:700, padding:"13px", cursor:"pointer" }}>Get started free</button>
           </div>
         </div>
