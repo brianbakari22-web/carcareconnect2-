@@ -31,8 +31,14 @@ export default function EarlyAccessForm() {
 
   return (
     <form onSubmit={submit} style={box}>
-      <div style={{ fontSize: 9, color: "#888" }}>Android app</div>
-      <div style={{ fontSize: 13, color: "#fff", fontWeight: 700, marginBottom: 8 }}>Request early access</div>
+      <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
+        <svg width="24" height="24" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="gpTri" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#32bbff"/><stop offset="0.5" stopColor="#00e676"/><stop offset="1" stopColor="#ffc107"/></linearGradient></defs><path d="M96 48 L460 256 L96 464 Z" fill="url(#gpTri)"/></svg>
+        <div>
+          <div style={{ fontSize: 9, color: "#888" }}>Coming soon on</div>
+          <div style={{ fontSize: 13, color: "#fff", fontWeight: 700 }}>Google Play</div>
+        </div>
+      </div>
+      <div style={{ fontSize: 12, color: "#ddd", fontWeight: 600, marginBottom: 8 }}>Want early access? Leave your email.</div>
       <div style={{ display: "flex", gap: 8 }}>
         <input type="email" required placeholder="you@email.com" value={email} onChange={e => { setEmail(e.target.value); if (state !== "idle") setState("idle") }}
           style={{ flex: 1, minWidth: 0, background: "#0f0f0f", border: "1px solid #333", borderRadius: 8, padding: "8px 10px", color: "#fff", fontSize: 13, outline: "none" }} />
