@@ -179,7 +179,7 @@ export default function ProviderServices() {
 
   if (isInventoryProvider) return (
     <div style={{ textAlign:"center", padding:"3rem 1rem" }}>
-      <div style={{ fontSize:48, marginBottom:16 }}>📦</div>
+      
       <div style={{ fontFamily:"Syne", fontSize:18, fontWeight:800, color:"#000000", marginBottom:8 }}>
         {providerType==="parts_dealer"?"Parts Dealer":"Accessories Shop"}
       </div>
@@ -189,10 +189,10 @@ export default function ProviderServices() {
       </div>
       <div style={{ display:"flex", gap:10, justifyContent:"center", flexWrap:"wrap" }}>
         <a href="/dashboard/inventory" style={{ background:"#8b5cf6", border:"none", borderRadius:10, color:"#fff", fontFamily:"Syne,sans-serif", fontSize:13, fontWeight:700, padding:"11px 24px", textDecoration:"none" }}>
-          📦 Go to Inventory
+          Go to Inventory
         </a>
         <a href="/dashboard/orders" style={{ background:"#ffffff", border:"1px solid #dddddd", borderRadius:10, color:"#555555", fontFamily:"Syne,sans-serif", fontSize:13, fontWeight:700, padding:"11px 24px", textDecoration:"none" }}>
-          🛒 View Orders
+          View Orders
         </a>
       </div>
     </div>
@@ -401,7 +401,7 @@ export default function ProviderServices() {
                   ) : (
                     <span style={{ fontSize:12, color:"#e6821e", fontFamily:"Syne", fontWeight:700 }}>KES {Number(s.price).toLocaleString()}</span>
                   )}
-                  <span style={{ fontSize:11, color:"#777777" }}>⏱ {s.duration_minutes||60} min</span>
+                  <span style={{ fontSize:11, color:"#777777" }}>{s.duration_minutes||60} min</span>
                   <span style={{ fontSize:11, color:cat.color }}>{tierRates[cat.key]?`You keep ${Math.round(tierRates[cat.key].provider*100)}% · Platform ${Math.round(tierRates[cat.key].platform*100)}%`:"Loading rate..."}</span>
                 </div>
               </div>

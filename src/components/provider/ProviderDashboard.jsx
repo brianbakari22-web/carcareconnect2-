@@ -249,7 +249,7 @@ function ProviderDashboardInner() {
               { icon:"warning", text:"1st approved claim — Warning + full cost deducted from earnings" },
               { icon:"block", text:"2nd approved claim — 7 day suspension + cost deducted" },
               { icon:"error", text:"3rd approved claim — Permanent ban from platform" },
-              { icon:"✅", text:"Always deliver excellent, professional service to avoid claims" },
+              { icon:"•", text:"Always deliver excellent, professional service to avoid claims" },
             ].map(item=>(
               <div key={item.icon} style={{ display:"flex", gap:10, alignItems:"flex-start", marginBottom:6 }}>
                 <span style={{ flexShrink:0, display:"flex", marginTop:2 }}>{item.icon==="warning"?<WarningIcon size={14} color="#e6821e"/>:(item.icon==="block"||item.icon==="error")?<CloseIcon size={14} color="#e24b4a"/>:<SuccessIcon size={14} color="#1d9e75"/>}</span>
