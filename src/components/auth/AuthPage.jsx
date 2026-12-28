@@ -635,7 +635,7 @@ export default function AuthPage() {
               One app.<br/><em style={{ color:"#e6821e", fontStyle:"normal" }}>Every car need.</em>
             </h1>
             <p style={{ fontSize:14, color:"#64748b", lineHeight:1.7 }}>
-              Kenya most trusted automotive marketplace. Book verified mechanics, order genuine parts, get 24/7 emergency help and more.
+              Book verified mechanics, order genuine parts, get 24/7 emergency help and more.
             </p>
           </div>
 

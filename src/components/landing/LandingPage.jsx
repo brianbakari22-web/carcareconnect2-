@@ -7,7 +7,7 @@ const NAV_LINKS = ["Services", "Marketplace", "Providers", "GO Service", "FAQ"]
 
 const ROLES = [
   { key:"customer", icon:"vehicle", title:"Vehicle Owners", tagline:"Book, track, relax.", desc:"Find verified mechanics near you, get 24/7 emergency help, order genuine parts and track every job live.", color:"#e6821e", bg:"#fff8f0", border:"#e6821e25", img:"https://images.unsplash.com/photo-1611448746128-7c39e03b71e4?w=600&q=80", cta:"Book a service", path:"/auth", perks:["Verified mechanics","Live GPS tracking","M-Pesa payments","Service guarantee"] },
-  { key:"provider", icon:"services", title:"Garages and Shops", tagline:"List. Earn. Grow.", desc:"Reach thousands of vehicle owners across Kenya. Manage bookings, dispatch mechanics and receive instant payments.", color:"#378add", bg:"#eff6ff", border:"#378add25", img:"https://images.unsplash.com/photo-1551522435-b2347f669045?w=600&q=80", cta:"List your business", path:"/auth", perks:["Keep up to 95%","Free to register","Real-time bookings","Mechanic management"] },
+  { key:"provider", icon:"services", title:"Garages and Shops", tagline:"List. Earn. Grow.", desc:"Reach vehicle owners looking for services near them. Manage bookings, dispatch mechanics and receive instant payments.", color:"#378add", bg:"#eff6ff", border:"#378add25", img:"https://images.unsplash.com/photo-1551522435-b2347f669045?w=600&q=80", cta:"List your business", path:"/auth", perks:["Keep up to 95%","Free to register","Real-time bookings","Mechanic management"] },
   { key:"mechanic", icon:"settings", title:"Mechanics", tagline:"Get jobs. Get paid.", desc:"Receive job assignments from your garage, track your earnings, upload before and after photos and grow your reputation.", color:"#1d9e75", bg:"#f0fdf4", border:"#1d9e7525", img:"https://images.unsplash.com/photo-1702146713858-8e7d1cc29fe8?w=600&q=80", cta:"Join as mechanic", path:"/mechanic-login", perks:["Assigned jobs","Earnings dashboard","Photo documentation","Parts requests"] },
   { key:"driver", icon:"driver", title:"Drivers", tagline:"Drive. Deliver. Earn.", desc:"Accept vehicle pickup and parts delivery jobs across Kenya. GPS-guided routes, earnings tracking and a PANIC button for safety.", color:"#8b5cf6", bg:"#faf5ff", border:"#8b5cf625", img:"https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=600&q=80", cta:"Become a driver", path:"/auth", perks:["Earn per delivery","GPS navigation","PANIC button","Performance tracking"] },
   { key:"dealer", icon:"marketplace", title:"Parts Dealers", tagline:"List parts. Sell more.", desc:"Sell genuine and aftermarket parts online. Manage inventory, fulfill orders and reach mechanics and vehicle owners across Kenya.", color:"#f59e0b", bg:"#fefce8", border:"#f59e0b25", img:"https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=600&q=80", cta:"List your parts", path:"/auth", perks:["Keep 95%","Inventory management","Order fulfillment","Delivery network"] },
@@ -26,15 +26,6 @@ const SERVICES = [
   { icon:"mechanic", name:"Body repair", desc:"Dent removal and panels" },
   { icon:"check", name:"Inspection", desc:"Pre-purchase vehicle check" },
   { icon:"loyalty", name:"Loyalty rewards", desc:"Earn on every booking" },
-]
-
-const TESTIMONIALS = [
-  { initials:"JM", color:"#e6821e", name:"James M.", role:"Vehicle owner · Nairobi", text:"Used CCC to book a mechanic late at night. The process was seamless — found a verified garage, paid via M-Pesa and had my car sorted by morning. Incredible service." },
-  { initials:"PK", color:"#378add", name:"Peter K.", role:"Garage owner Nakuru", text:"CCC has tripled my monthly bookings. The dashboard is clean, payments are instant and I can manage all my mechanics from one place." },
-  { initials:"AM", color:"#1d9e75", name:"Amina M.", role:"Mechanic Mombasa", text:"I get job notifications instantly. The before and after photo system helps me show my work quality. My reputation has grown massively." },
-  { initials:"DK", color:"#8b5cf6", name:"David K.", role:"Driver Kisumu", text:"I earn daily doing vehicle pickups and parts deliveries. The GPS is accurate and the PANIC button gives me confidence on the road." },
-  { initials:"SW", color:"#f59e0b", name:"Sarah W.", role:"Parts dealer Eldoret", text:"My parts shop went online and I now sell to mechanics across Kenya. Inventory management is seamless and payments are always on time." },
-  { initials:"TN", color:"#e24b4a", name:"Tom N.", role:"Vehicle owner Thika", text:"The GO Service saved me on the Thika highway at night. Mechanic arrived in 18 minutes and fixed my tyre. Absolutely brilliant." },
 ]
 
 const FAQS = [
@@ -229,9 +220,9 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <div className="lp-stats-grid" style={{ background:"#e6821e",display:"grid",gridTemplateColumns:"repeat(5,1fr)" }}>
-        {[{v:"5 roles",l:"All served"},{v:"24/7",l:"Emergency"},{v:"100%",l:"Verified"},{v:"KES 500",l:"GO callout"},{v:"15+ towns",l:"Across Kenya"}].map((s,i)=>(
-          <div key={s.l} style={{ padding:"1.25rem 1rem",textAlign:"center",borderRight:i<4?"1px solid rgba(255,255,255,0.2)":"none" }}>
+      <div className="lp-stats-grid" style={{ background:"#e6821e",display:"grid",gridTemplateColumns:"repeat(4,1fr)" }}>
+        {[{v:"5 roles",l:"All served"},{v:"Free",l:"To join"},{v:"Verified",l:"Providers only"},{v:"Nairobi",l:"And nearby towns"}].map((s,i)=>(
+          <div key={s.l} style={{ padding:"1.25rem 1rem",textAlign:"center",borderRight:i<3?"1px solid rgba(255,255,255,0.2)":"none" }}>
             <div style={{ fontFamily:"Syne,sans-serif",fontSize:22,fontWeight:800,color:"#fff" }}>{s.v}</div>
             <div style={{ fontSize:10,color:"rgba(255,255,255,0.75)",marginTop:3,textTransform:"uppercase",letterSpacing:"0.06em" }}>{s.l}</div>
           </div>
@@ -453,32 +444,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section style={{ padding:isMobile?"2.5rem 1.25rem":"5rem 2rem",background:"#f8fafc" }}>
-        <div style={{ maxWidth:1200,margin:"0 auto" }}>
-          <div style={{ textAlign:"center",marginBottom:"3rem" }}>
-            <span style={EB}>Stories from the road</span>
-            <h2 style={H2}>Built for every Kenyan.</h2>
-            <p style={{ fontSize:14,color:"#64748b",marginTop:8 }}>From vehicle owners to mechanics, garages to parts dealers — this is what Car Care Connect looks like in action.</p>
-          </div>
-          <div className="lp-test-grid" style={{ display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:16 }}>
-            {TESTIMONIALS.map(t=>(
-              <div key={t.name} className="lp-card">
-                <div style={{ display:"flex",gap:2,marginBottom:12 }}>{[1,2,3,4,5].map(i=><span key={i} style={{ color:"#f59e0b",fontSize:14 }}>★</span>)}</div>
-                <p style={{ fontSize:13,color:"#475569",lineHeight:1.75,marginBottom:"1.25rem",fontStyle:"italic" }}>{t.text}</p>
-                <div style={{ display:"flex",alignItems:"center",gap:10 }}>
-                  <div style={{ width:40,height:40,borderRadius:"50%",background:t.color,display:"flex",alignItems:"center",justifyContent:"center",fontFamily:"Syne,sans-serif",fontSize:13,fontWeight:800,color:"#fff",flexShrink:0 }}>{t.initials}</div>
-                  <div>
-                    <div style={{ fontWeight:700,fontSize:13,color:"#0f172a" }}>{t.name}</div>
-                    <div style={{ fontSize:11,color:"#94a3b8" }}>{t.role}</div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section style={{ padding:isMobile?"2.5rem 1.25rem":"5rem 2rem",background:"#fff" }}>
+            <section style={{ padding:isMobile?"2.5rem 1.25rem":"5rem 2rem",background:"#fff" }}>
         <div style={{ maxWidth:900,margin:"0 auto" }}>
           <div style={{ textAlign:"center",marginBottom:"3.5rem" }}>
             <span style={EB}>How it works</span>
@@ -588,7 +554,7 @@ export default function LandingPage() {
           <div className="lp-footer-grid" style={{ display:"grid",gridTemplateColumns:"2fr 1fr 1fr 1fr 1fr",gap:"3rem",marginBottom:"3rem",paddingBottom:"3rem",borderBottom:"1px solid #1a1a1a" }}>
             <div>
               <div style={{ fontFamily:"Syne,sans-serif",fontSize:20,fontWeight:800,color:"#fff",marginBottom:10 }}>Car<span style={{ color:"#e6821e" }}>Care</span> Connect</div>
-              <p style={{ fontSize:12,color:"#475569",lineHeight:1.75,maxWidth:220,marginBottom:"1.5rem" }}>Kenya most trusted automotive marketplace. Built for Kenyan roads. Scaling across Africa.</p>
+              <p style={{ fontSize:12,color:"#475569",lineHeight:1.75,maxWidth:220,marginBottom:"1.5rem" }}>Built for Kenyan roads. Scaling across Africa.</p>
               <div style={{ display:"flex",gap:8 }}>
                 {[{ic:"WA",link:"https://wa.me/254113858966"},{ic:"IG",link:"#"},{ic:"TW",link:"#"},{ic:"YT",link:"#"}].map(({ic,link},idx)=>(
                   <a key={idx} href={link} target="_blank" rel="noopener noreferrer" style={{ width:32,height:32,background:"#1a1a1a",borderRadius:8,display:"flex",alignItems:"center",justifyContent:"center",fontSize:11,fontFamily:"Syne,sans-serif",fontWeight:700,color:"#e6821e",cursor:"pointer",textDecoration:"none" }}>{ic}</a>
