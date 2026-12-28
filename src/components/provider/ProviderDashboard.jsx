@@ -150,6 +150,11 @@ function ProviderDashboardInner() {
                 {profile.verification_status==="rejected" ? "Verification not approved" + (profile.verification_notes ? ": " + profile.verification_notes : "") : "Pending review. We will notify you when it is done."}
               </div>
             )}
+            {profile&&!(profile.business_name||"").trim()&&(
+              <div style={{ fontSize:10, color:"#fff", marginTop:4, background:"rgba(226,75,74,0.9)", borderRadius:20, padding:"2px 10px", display:"inline-block" }}>
+                Add your business name in Profile so customers can find you
+              </div>
+            )}
           </div>
           {/* Profile photo */}
           <div onClick={()=>fileRef.current?.click()} style={{ width:52, height:52, borderRadius:12, background:"rgba(255,255,255,0.2)", border:"2px solid rgba(255,255,255,0.4)", display:"flex", alignItems:"center", justifyContent:"center", cursor:"pointer", overflow:"hidden", flexShrink:0 }}>

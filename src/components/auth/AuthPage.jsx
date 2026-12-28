@@ -348,7 +348,7 @@ export default function AuthPage() {
                 {selectedRole==="provider"&&(
                   <>
                     <label style={lbl}>Business name</label>
-                    <input style={inp} placeholder="e.g. Nairobi Auto Care" value={form.businessName} onChange={e=>setForm(f=>({...f,businessName:e.target.value}))}/>
+                    <input style={inp} placeholder="e.g. Nairobi Auto Care" required value={form.businessName} onChange={e=>setForm(f=>({...f,businessName:e.target.value}))}/>
                     <label style={lbl}>Business type</label>
                     <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:8, marginBottom:10 }}>
                       {PROVIDER_TYPES.map(pt=>(
