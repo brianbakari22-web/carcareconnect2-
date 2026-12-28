@@ -1,3 +1,4 @@
+import TownSelect, { TOWNS } from "../shared/TownSelect"
 import useIsMobile from "../../lib/useIsMobile"
 import { useEffect, useState } from "react"
 import { supabase } from "../../lib/supabase"
@@ -208,7 +209,7 @@ export default function CustomerProfile() {
               <div><label style={lbl}>{t("lastName")}</label><input style={inp} value={form.last_name} onChange={e=>setForm(f=>({...f,last_name:e.target.value}))} required/></div>
             </div>
             <label style={lbl}>{t("city")}</label>
-            <input style={inp} placeholder="e.g. Nairobi" value={form.city} onChange={e=>setForm(f=>({...f,city:e.target.value}))}/>
+            <TownSelect style={inp} value={form.city} onChange={val=>setForm(f=>({...f,city:val}))}/>
             <button type="submit" disabled={saving}
               style={{ background:saving?"#555555":"#e6821e", border:"none", borderRadius:9, color:"#fff", fontFamily:"Syne,sans-serif", fontSize:13, fontWeight:700, padding:"11px 24px", cursor:saving?"not-allowed":"pointer" }}>
               {saving?t("saving"):t("saveChanges")}

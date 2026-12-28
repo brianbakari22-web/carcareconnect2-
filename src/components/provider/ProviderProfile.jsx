@@ -1,3 +1,4 @@
+import TownSelect, { TOWNS } from "../shared/TownSelect"
 import { useEffect, useState } from "react"
 import { ServicesIcon, PartsIcon, MarketplaceIcon, VehicleIcon, DiscoverIcon, PowerIcon, MechanicIcon, GlobeIcon, CameraIcon, UploadShareIcon, WarningIcon, ClockIcon, DocumentIcon, AnalyticsIcon } from "../../lib/cccIcons"
 import { supabase } from "../../lib/supabase"
@@ -96,7 +97,7 @@ export default function ProviderProfile() {
           const data = await res.json()
           const city = data.address?.city || data.address?.town || data.address?.suburb || ""
           setLocation(l=>({...l, address:data.display_name||""}))
-          if (city) setForm(f=>({...f, city}))
+          const known = TOWNS.find(x=>x.toLowerCase()===String(city).trim().toLowerCase()); if (known) setForm(f=>({...f,city:known}))
         } catch { /* location parse failed - non-critical */ }
         setLocating(false)
       }).catch(err => { console.warn('Location error:', err.message); toast.error('Could not detect location: ' + err.message) }).finally(() => setLocating(false))
@@ -197,7 +198,7 @@ export default function ProviderProfile() {
               <div><label style={lbl}>{t("lastName")}</label><input style={inp} value={form.last_name} onChange={e=>setForm(f=>({...f,last_name:e.target.value}))} required/></div>
             </div>
             <label style={lbl}>{t("city")}</label>
-            <input style={inp} placeholder="e.g. Nairobi" value={form.city} onChange={e=>setForm(f=>({...f,city:e.target.value}))}/>
+            <TownSelect style={inp} required value={form.city} onChange={val=>setForm(f=>({...f,city:val}))}/>
             {["garage","garage_premium","auto_electrician","mobile_mechanic"].includes(profile?.provider_type)&&(
               <div style={{ marginBottom:12 }}>
                 <label style={lbl}>🚨 GO Service radius (km)</label>

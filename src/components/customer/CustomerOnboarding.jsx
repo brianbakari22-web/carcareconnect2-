@@ -1,3 +1,4 @@
+import TownSelect, { TOWNS } from "../shared/TownSelect"
 import { useState } from "react"
 import { supabase } from "../../lib/supabase"
 import { useAuth } from "../../contexts/AuthContext"
@@ -90,7 +91,7 @@ export default function CustomerOnboarding({ onComplete }) {
               <div style={{ fontFamily:"Syne", fontSize:18, fontWeight:800, marginBottom:4 }}>Your profile</div>
               <div style={{ fontSize:13, color:"#888", marginBottom:"1.25rem" }}>Helps us show you relevant services near you.</div>
               <label style={{ fontSize:12, color:"#666", display:"block", marginBottom:4 }}>Your city</label>
-              <input style={inp} placeholder="e.g. Nairobi" value={form.city} onChange={e=>setForm(f=>({...f,city:e.target.value}))}/>
+              <TownSelect style={inp} value={form.city} onChange={val=>setForm(f=>({...f,city:val}))}/>
               <label style={{ fontSize:12, color:"#666", display:"block", marginBottom:4 }}>Phone number (optional)</label>
               <input style={inp} type="tel" placeholder="07XX XXX XXX" value={form.phone} onChange={e=>setForm(f=>({...f,phone:e.target.value}))}/>
               <div style={{ display:"flex", gap:8 }}>

@@ -1,3 +1,4 @@
+import TownSelect, { TOWNS } from "../shared/TownSelect"
 import { useState } from "react"
 import { MarketplaceIcon, VehicleIcon, ServicesIcon, WarningIcon, WrenchBoltIcon, AccessoryIcon } from "../../lib/cccIcons"
 import { supabase } from "../../lib/supabase"
@@ -166,7 +167,7 @@ export default function CreateListing({ editListing, onSaved } = {}) {
         </div>
 
         <div style={{ display:"grid", gridTemplateColumns:isMobile?"1fr":"1fr 1fr", gap:10 }}>
-          <div><label style={lbl}>City *</label><input style={inp} placeholder="e.g. Nairobi" value={form.city} onChange={e=>f("city",e.target.value)} required/></div>
+          <div><label style={lbl}>City *</label><TownSelect style={inp} required value={form.city} onChange={val=>f("city",val)}/></div>
           <div><label style={lbl}>Area/Estate</label><input style={inp} placeholder="e.g. Westlands" value={form.location} onChange={e=>f("location",e.target.value)}/></div>
         </div>
 

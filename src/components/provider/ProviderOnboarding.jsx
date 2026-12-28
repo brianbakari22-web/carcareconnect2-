@@ -1,3 +1,4 @@
+import TownSelect, { TOWNS } from "../shared/TownSelect"
 import { useState } from "react"
 import { supabase } from "../../lib/supabase"
 import { useAuth } from "../../contexts/AuthContext"
@@ -110,7 +111,7 @@ export default function ProviderOnboarding({ onComplete }) {
               <label style={{ fontSize:12, color:"#666", display:"block", marginBottom:4 }}>Business name</label>
               <input style={inp} placeholder="e.g. Nairobi Auto Care" value={form.business_name} onChange={e=>setForm(f=>({...f,business_name:e.target.value}))}/>
               <label style={{ fontSize:12, color:"#666", display:"block", marginBottom:4 }}>City</label>
-              <input style={inp} placeholder="e.g. Nairobi" value={form.city} onChange={e=>setForm(f=>({...f,city:e.target.value}))}/>
+              <TownSelect style={inp} required value={form.city} onChange={val=>setForm(f=>({...f,city:val}))}/>
               <div style={{ display:"flex", gap:8 }}>
                 <button onClick={()=>setStep(2)} style={{ flex:1, background:"#f5f5f5", border:"none", borderRadius:10, color:"#555", fontSize:13, padding:"12px", cursor:"pointer" }}>Skip</button>
                 <button onClick={saveProfile} disabled={saving||!form.business_name} style={{ flex:2, background:form.business_name?"#e6821e":"#ccc", border:"none", borderRadius:10, color:"#fff", fontFamily:"Syne,sans-serif", fontSize:14, fontWeight:700, padding:"12px", cursor:form.business_name?"pointer":"not-allowed" }}>

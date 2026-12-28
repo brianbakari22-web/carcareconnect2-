@@ -1,3 +1,4 @@
+import TownSelect, { TOWNS } from "../shared/TownSelect"
 import { useEffect, useState } from "react"
 import { VehicleIcon, MotorcycleIcon, TukTukIcon, DeliveryIcon } from "../../lib/cccIcons"
 import { supabase } from "../../lib/supabase"
@@ -283,7 +284,7 @@ export default function DriverProfile() {
               <div><label style={lbl}>Last name</label><input style={inp} value={personalForm.last_name} onChange={e=>setPersonalForm(f=>({...f,last_name:e.target.value}))} required/></div>
             </div>
             <label style={lbl}>City</label>
-            <input style={inp} placeholder="e.g. Nairobi" value={personalForm.city} onChange={e=>setPersonalForm(f=>({...f,city:e.target.value}))}/>
+            <TownSelect style={inp} value={personalForm.city} onChange={val=>setPersonalForm(f=>({...f,city:val}))}/>
             <button type="submit" disabled={saving}
               style={{ background:saving?"#555555":"#1d9e75", border:"none", borderRadius:9, color:"#fff", fontFamily:"Syne,sans-serif", fontSize:13, fontWeight:700, padding:"11px 24px", cursor:saving?"not-allowed":"pointer" }}>
               {saving?"Saving...":"Save changes"}
