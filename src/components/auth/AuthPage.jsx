@@ -90,6 +90,7 @@ export default function AuthPage() {
   const [searchParams] = useSearchParams()
   const redirectTo = searchParams.get("redirect") || "/dashboard"
   const [step, setStep] = useState("landing")
+  const [backStep, setBackStep] = useState("landing")
   const [selectedRole, setSelectedRole] = useState(null)
   const [mode, setMode] = useState("signin")
   const [resetSent, setResetSent] = useState(false)
@@ -287,7 +288,7 @@ export default function AuthPage() {
 
       <div style={{ flex:1, display:"flex", alignItems:"center", justifyContent:"center", padding:isMobile?"1rem":"2rem" }}>
         <div style={{ width:"100%", maxWidth:420 }}>
-          <button onClick={()=>setStep("role")} style={{ background:"none", border:"none", color:"#555555", cursor:"pointer", fontSize:13, marginBottom:"1.5rem", fontFamily:"'DM Sans',sans-serif", padding:0 }}>
+          <button onClick={()=>setStep(backStep)} style={{ background:"none", border:"none", color:"#555555", cursor:"pointer", fontSize:13, marginBottom:"1.5rem", fontFamily:"'DM Sans',sans-serif", padding:0 }}>
             ← Back
           </button>
 
@@ -574,7 +575,7 @@ export default function AuthPage() {
               </div>
             </div>
             <button
-              onClick={e=>{ e.stopPropagation(); if(r.isSpecial){window.location.href=r.specialUrl}else{setSelectedRole(r.key); setStep("auth")} }}
+              onClick={e=>{ e.stopPropagation(); if(r.isSpecial){window.location.href=r.specialUrl}else{setSelectedRole(r.key); setBackStep("role"); setStep("auth")} }}
               style={{ width:"100%", background:selectedRole===r.key||r.isSpecial?r.color:"#f0f0f0", border:"none", color:selectedRole===r.key||r.isSpecial?"#fff":"#555", fontFamily:"Syne,sans-serif", fontSize:14, fontWeight:700, padding:"14px", cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center", gap:8, transition:"all 0.2s" }}>
               Continue as {r.label} →
             </button>
@@ -648,7 +649,7 @@ export default function AuthPage() {
                 { key:"driver", emoji:"truck", label:"Driver", desc:"Deliver and earn", color:"#8b5cf6", bg:"#faf5ff", border:"#8b5cf625" },
               ].map(r=>(
                 <div key={r.key} className="role-pill"
-                  onClick={()=>{ setSelectedRole(r.key); setStep("role"); setMode("signup") }}
+                  onClick={()=>{ const rr = ROLES.find(x=>x.key===r.key); if(rr?.isSpecial){ window.location.href=rr.specialUrl } else { setSelectedRole(r.key); setBackStep("landing"); setStep("auth"); setMode("signup") } }}
                   style={{ background:r.bg, border:"1.5px solid "+r.border, borderRadius:16, padding:"1rem", cursor:"pointer", transition:"all 0.18s" }}>
                   <div style={{ marginBottom:8, display:"flex", justifyContent:"center" }}>
                   {r.emoji==="car"?<VehicleIcon size={28} color={r.color}/>:
@@ -665,7 +666,7 @@ export default function AuthPage() {
           </div>
 
           <div className="au3"
-            onClick={()=>{ setSelectedRole("parts_dealer"); setStep("role"); setMode("signup") }}
+            onClick={()=>{ setSelectedRole("provider"); setForm(f=>({...f,providerType:"parts_dealer"})); setBackStep("landing"); setStep("auth"); setMode("signup") }}
             style={{ background:"#fefce8", border:"1.5px solid #f59e0b25", borderRadius:14, padding:"0.875rem 1rem", display:"flex", alignItems:"center", gap:12, cursor:"pointer", marginBottom:"1.5rem" }}>
             <div style={{ flexShrink:0, display:"flex", alignItems:"center" }}><MarketplaceIcon size={28} color="#f59e0b"/></div>
             <div style={{ flex:1 }}>
