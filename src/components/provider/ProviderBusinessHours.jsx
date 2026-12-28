@@ -80,7 +80,7 @@ export default function ProviderBusinessHours() {
           close_time: day.close_time
         }, { onConflict: "provider_id,day_of_week" })
       }
-      toast.success("Business hours saved! ✓")
+      toast.success("Business hours saved")
     } catch(err) { toast.error(err.message) }
     finally { setSaving(false) }
   }
@@ -113,7 +113,7 @@ export default function ProviderBusinessHours() {
 
       {/* Tabs */}
       <div style={{ display:"flex", gap:6, marginBottom:"1.25rem" }}>
-        {[{k:"hours",l:"⏰ Hours"},{k:"closures",l:`🚫 Closures (${closures.length})`}].map(t=>(
+        {[{k:"hours",l:"Hours"},{k:"closures",l:`Closures (${closures.length})`}].map(t=>(
           <button key={t.k} onClick={()=>setTab(t.k)}
             style={{ padding:"8px 18px", borderRadius:8, border:"none", fontSize:12, cursor:"pointer", background:tab===t.k?"#378add":"#f0f0f0", color:tab===t.k?"#fff":"#666", fontFamily:"DM Sans,sans-serif", fontWeight:tab===t.k?700:400 }}>
             {t.l}
@@ -131,7 +131,7 @@ export default function ProviderBusinessHours() {
                 {hours.filter(d=>d.is_open).map(d=>DAY_SHORT[d.day_of_week]).join(" · ")}
               </div>
             </div>
-            <div style={{ fontSize:36 }}>🕐</div>
+            
           </div>
 
           {/* Quick presets */}
@@ -203,7 +203,7 @@ export default function ProviderBusinessHours() {
 
           <button type="submit" disabled={saving}
             style={{ width:"100%", background:saving?"#ccc":"linear-gradient(135deg,#378add,#5ba3f5)", border:"none", borderRadius:12, color:"#fff", fontFamily:"Syne,sans-serif", fontSize:14, fontWeight:700, padding:"14px", cursor:saving?"not-allowed":"pointer", boxShadow:"0 4px 12px rgba(55,138,221,0.3)" }}>
-            {saving?"Saving...":"✓ Save Business Hours"}
+            {saving?"Saving...":"Save Business Hours"}
           </button>
         </form>
       )}
@@ -212,7 +212,7 @@ export default function ProviderBusinessHours() {
         <div>
           {/* Add closure form */}
           <div style={{ background:"#ffffff", border:"1px solid #eeeeee", borderRadius:14, padding:"1.25rem", marginBottom:"1.25rem" }}>
-            <div style={{ fontFamily:"Syne", fontSize:14, fontWeight:700, color:"#000", marginBottom:"1rem" }}>🚫 Add closure date</div>
+            <div style={{ fontFamily:"Syne", fontSize:14, fontWeight:700, color:"#000", marginBottom:"1rem" }}>Add closure date</div>
             <form onSubmit={addClosure}>
               <div style={{ marginBottom:10 }}>
                 <label style={{ fontSize:11, color:"#666", textTransform:"uppercase", display:"block", marginBottom:4 }}>Date *</label>
@@ -235,18 +235,18 @@ export default function ProviderBusinessHours() {
           {/* Closures list */}
           {closures.length===0&&(
             <div style={{ textAlign:"center", padding:"2rem", color:"#888", fontSize:13 }}>
-              <div style={{ fontSize:36, marginBottom:8 }}>✅</div>
+              
               No closures set — you are open on all your scheduled days
             </div>
           )}
           {closures.map(c=>(
             <div key={c.id} style={{ background:"#ffffff", border:"1px solid #e24b4a20", borderRadius:12, padding:"1rem", marginBottom:8, display:"flex", alignItems:"center", gap:12 }}>
-              <div style={{ width:42, height:42, background:"#fff5f5", borderRadius:10, display:"flex", alignItems:"center", justifyContent:"center", fontSize:20, flexShrink:0 }}>🚫</div>
+              <div style={{ width:42, height:42, background:"#fff5f5", borderRadius:10, display:"flex", alignItems:"center", justifyContent:"center", fontSize:20, flexShrink:0 }}>×</div>
               <div style={{ flex:1 }}>
                 <div style={{ fontSize:13, fontWeight:600, color:"#000" }}>
                   {new Date(c.closure_date+"T00:00:00").toLocaleDateString("default",{weekday:"long",year:"numeric",month:"long",day:"numeric"})}
                 </div>
-                {c.reason&&<div style={{ fontSize:11, color:"#888", marginTop:2 }}>📝 {c.reason}</div>}
+                {c.reason&&<div style={{ fontSize:11, color:"#888", marginTop:2 }}>{c.reason}</div>}
               </div>
               <button onClick={()=>deleteClosure(c.id)} style={{ background:"#fff5f5", border:"1px solid #e24b4a40", borderRadius:8, color:"#e24b4a", fontSize:11, fontWeight:600, padding:"6px 12px", cursor:"pointer" }}>
                 Remove

@@ -232,7 +232,7 @@ export default function ProviderAvailability() {
                     <div key={day} onClick={()=>selectDay(day)}
                       style={{ background:isSelected?"#e6821e":status.color, borderRadius:10, padding:"6px 3px", textAlign:"center", cursor:status.type==="past"?"default":"pointer", border:isToday?"2px solid #e6821e":"1px solid "+(isSelected?"#e6821e":"#eeeeee"), transition:"all 0.15s", boxShadow:isSelected?"0 4px 12px rgba(230,130,30,0.3)":"none", minHeight:48, display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center" }}>
                       <div style={{ fontSize:13, fontWeight:isToday?800:500, color:isSelected?"#fff":status.textColor }}>{day}</div>
-                      {status.type==="blocked"&&!isSelected&&<div style={{ fontSize:9, color:"#e24b4a", marginTop:1 }}>🚫</div>}
+                      {status.type==="blocked"&&!isSelected&&<div style={{ fontSize:9, color:"#e24b4a", marginTop:1 }}>Off</div>}
                       {status.type==="partial"&&!isSelected&&<div style={{ fontSize:8, color:"#1d9e75", marginTop:1, fontWeight:600 }}>{status.label}</div>}
                       {status.type==="full"&&!isSelected&&<div style={{ fontSize:8, color:"#e6821e", marginTop:1, fontWeight:600 }}>Full</div>}
                     </div>
@@ -261,7 +261,7 @@ export default function ProviderAvailability() {
 
           {/* Quick actions card */}
           <div style={{ background:"#ffffff", border:"1px solid #eeeeee", borderRadius:14, padding:"1rem" }}>
-            <div style={{ fontFamily:"Syne", fontSize:13, fontWeight:700, color:"#000", marginBottom:10 }}>⚡ Quick actions</div>
+            <div style={{ fontFamily:"Syne", fontSize:13, fontWeight:700, color:"#000", marginBottom:10 }}>Quick actions</div>
             <div style={{ display:"flex", gap:8, flexWrap:"wrap", marginBottom:12 }}>
               <button onClick={()=>bulkBlock("weekends")} disabled={saving}
                 style={{ background:"#fff8f0", border:"1px solid #e6821e40", borderRadius:8, color:"#e6821e", fontSize:12, fontWeight:600, padding:"8px 14px", cursor:"pointer" }}>
@@ -269,15 +269,15 @@ export default function ProviderAvailability() {
               </button>
               <button onClick={()=>bulkBlock("all")} disabled={saving}
                 style={{ background:"#fff5f5", border:"1px solid #e24b4a40", borderRadius:8, color:"#e24b4a", fontSize:12, fontWeight:600, padding:"8px 14px", cursor:"pointer" }}>
-                🚫 Block month
+                Block month
               </button>
               <button onClick={clearMonth} disabled={saving}
                 style={{ background:"#f0fdf4", border:"1px solid #1d9e7540", borderRadius:8, color:"#1d9e75", fontSize:12, fontWeight:600, padding:"8px 14px", cursor:"pointer" }}>
-                🔄 Clear month
+                Clear month
               </button>
               <button onClick={()=>setShowRangeBlock(r=>!r)}
                 style={{ background:"#f5f3ff", border:"1px solid #8b5cf640", borderRadius:8, color:"#8b5cf6", fontSize:12, fontWeight:600, padding:"8px 14px", cursor:"pointer" }}>
-                📆 Date range
+                Date range
               </button>
             </div>
 
@@ -297,7 +297,7 @@ export default function ProviderAvailability() {
             {/* Date range form */}
             {showRangeBlock&&(
               <div style={{ background:"#f5f3ff", border:"1px solid #8b5cf630", borderRadius:10, padding:"1rem" }}>
-                <div style={{ fontFamily:"Syne", fontSize:13, fontWeight:700, color:"#8b5cf6", marginBottom:10 }}>📆 Block date range</div>
+                <div style={{ fontFamily:"Syne", fontSize:13, fontWeight:700, color:"#8b5cf6", marginBottom:10 }}>Block date range</div>
                 <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:8, marginBottom:8 }}>
                   <div>
                     <label style={{ fontSize:10, color:"#666", display:"block", marginBottom:3 }}>From</label>
@@ -360,7 +360,7 @@ export default function ProviderAvailability() {
                 </div>
                 <div>
                   <div style={{ fontSize:13, fontWeight:600, color:form.is_blocked?"#e24b4a":"#333" }}>
-                    {form.is_blocked?"🚫 Day blocked":"✅ Day open"}
+                    {form.is_blocked?"Day blocked":"Day open"}
                   </div>
                   <div style={{ fontSize:11, color:"#888" }}>{form.is_blocked?"No bookings allowed":"Accepting bookings"}</div>
                 </div>
@@ -396,7 +396,7 @@ export default function ProviderAvailability() {
 
               <button type="submit" disabled={saving}
                 style={{ width:"100%", background:saving?"#ccc":"linear-gradient(135deg,#e6821e,#f09840)", border:"none", borderRadius:10, color:"#fff", fontFamily:"Syne,sans-serif", fontSize:14, fontWeight:700, padding:"13px", cursor:saving?"not-allowed":"pointer", boxShadow:"0 4px 12px rgba(230,130,30,0.3)" }}>
-                {saving?"Saving...":"✓ Save changes"}
+                {saving?"Saving...":"Save changes"}
               </button>
             </form>
           </div>

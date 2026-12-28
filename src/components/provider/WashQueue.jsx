@@ -30,7 +30,7 @@ export default function WashQueue() {
     await supabase.from("bookings").update({status}).eq("id",id)
     if (status==="completed") {
       const b = bookings.find(x=>x.id===id)
-      if (b?.customer_id) await supabase.from("notifications").insert({ user_id:b.customer_id, title:"Car wash complete! 🚿", message:`Your ${b.service_name} is done! Come pick up your sparkling clean car.`, type:"success" })
+      if (b?.customer_id) await supabase.from("notifications").insert({ user_id:b.customer_id, title:"Car wash complete!", message:`Your ${b.service_name} is done! Come pick up your sparkling clean car.`, type:"success" })
     }
     toast.success(`Updated to ${status}`); load()
   }
