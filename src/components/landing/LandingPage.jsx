@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react"
 import { supabase } from "../../lib/supabase"
+import GlobalSearch from "./GlobalSearch"
 import { VehicleIcon, ServicesIcon, SettingsIcon, TruckDriverIcon, MarketplaceIcon, GOServiceIcon, DiscoverIcon, SearchIcon, VehicleReportIcon, PowerIcon, MechanicIcon, CheckIcon, LoyaltyIcon, ProfileIcon, WalletIcon, TowingIcon, ShieldIcon } from "../../lib/cccIcons"
 
 const NAV_LINKS = ["Services", "Marketplace", "Providers", "GO Service", "FAQ"]
@@ -191,6 +192,7 @@ export default function LandingPage() {
               One platform.<br/><em style={{ color:"#e6821e",fontStyle:"normal" }}>Every road.</em><br/>All of Kenya.
             </h1>
             <p style={{ fontSize:17,color:"#475569",lineHeight:1.75,marginBottom:"2rem",maxWidth:460 }}>Whether you own a car, run a garage, wrench for a living, drive for income or sell parts - Car Care Connect is your business platform.</p>
+            <div style={{ maxWidth:460,marginBottom:"1.5rem" }}><GlobalSearch variant="web" /></div>
             <div style={{ display:"flex",gap:12,flexWrap:"wrap",marginBottom:"2rem" }}>
               <button style={BP} onClick={()=>nav("/auth")}>Get started free</button>
               <button style={BO} onClick={()=>nav("/auth")}>Browse services</button>

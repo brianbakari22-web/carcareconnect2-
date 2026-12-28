@@ -1,5 +1,6 @@
 import { VehicleIcon, ServicesIcon, MechanicIcon, DriversIcon, MarketplaceIcon, GOServiceIcon, DiscoverIcon, SearchIcon, PowerIcon } from "../../lib/cccIcons"
 import { useState, useEffect, useRef } from "react"
+import GlobalSearch from "./GlobalSearch"
 
 const ROLES = [
   { key:"customer", emoji:"vehicle", label:"Customers", title:"Vehicle Owners", tagline:"Book, track & relax.", desc:"Find verified mechanics near you, get 24/7 emergency help, order genuine parts all from your phone.", color:"#e6821e", bg:"#fff8f0", border:"#e6821e25", img:"https://images.unsplash.com/photo-1611448746128-7c39e03b71e4?w=700&q=85", actions:["Book a mechanic","GO Emergency","Order parts","Track my car"], path:"/auth" },
@@ -130,10 +131,7 @@ export default function AppHomePage() {
           </div>
           <button onClick={()=>nav("/auth")} style={{ background:"#e6821e", border:"none", borderRadius:100, color:"#fff", fontFamily:"DM Sans,sans-serif", fontSize:13, fontWeight:700, padding:"9px 20px", cursor:"pointer" }}>Get started</button>
         </div>
-        <div onClick={()=>nav("/auth")} style={{ background:"#f5f5f5", border:"1.5px solid #eee", borderRadius:13, padding:"11px 14px", display:"flex", alignItems:"center", gap:8, cursor:"pointer" }}>
-          <span style={{ fontSize:13, color:"#bbb", fontWeight:600 }}>Search</span>
-          <span style={{ fontSize:13, color:"#bbb" }}>Mechanics, parts, services...</span>
-        </div>
+        <GlobalSearch variant="app" />
       </div>
 
       <div style={{ padding:"1.25rem", display:"flex", flexDirection:"column", gap:"1.25rem" }}>
