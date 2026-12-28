@@ -10,19 +10,27 @@ const GROUPS = [
   { key:"car", label:"Cars", kinds:["listing","new_car"] },
 ]
 
+const n = (s, k) => (s && s[k]) || 0
+const pl = (k, w) => k + " " + w + (k === 1 ? "" : "s")
+
 const CONCEPTS = [
-  { key:"concierge", words:["concierge","pickup","pick up","valet","collect"], title:"Concierge: we collect and return your car", sub:"A verified driver picks up your car, gets it serviced and brings it back.", cta:"Sign in to request" },
-  { key:"driver", words:["driver","delivery","deliver","chauffeur","courier"], title:"Verified drivers for pickups and parts delivery", sub:"GPS-tracked jobs across Nairobi and beyond.", cta:"Sign in to book" },
-  { key:"boda", words:["boda","rider","motorbike","motorcycle"], title:"Boda boda riders: coming soon", sub:"Fast small-parcel and parts runs. Tell us you want it.", cta:"Message us", href:"https://wa.me/254113858966?text=Hi%20CCC%2C%20I%20am%20interested%20in%20boda%20boda%20riders" },
+  { key:"concierge", words:["concierge","pickup","pick up","valet","collect"], title:"Concierge: we collect and return your car", sub:"We collect your car, get it serviced and bring it back. Drivers are being onboarded.", cta:"Sign in to request",
+    resolve: s => n(s,"concierge") > 0 ? { sub: pl(n(s,"concierge"),"verified concierge driver") + " ready. We collect, service and return your car." } : {} },
+  { key:"driver", words:["driver","delivery","deliver","chauffeur","courier"], title:"Verified drivers for pickups and parts delivery", sub:"GPS-tracked jobs across Nairobi and beyond.", cta:"Sign in to book",
+    resolve: s => n(s,"total") > 0 ? { sub: pl(n(s,"total"),"verified driver") + " for pickups and parts delivery." } : {} },
+  { key:"boda", words:["boda","rider","motorbike","motorcycle"], title:"Boda boda riders", sub:"No riders in your area yet. Riders earn per delivery. Sign up and get verified.", cta:"Join as a rider",
+    resolve: s => n(s,"boda") > 0 ? { sub: pl(n(s,"boda"),"verified boda boda rider") + " ready for parts and parcel runs.", cta:"Sign in to request" } : {} },
   { key:"newcar", words:["new car","new cars","showroom","brand new"], title:"New cars from showrooms", sub:"Showroom listings are being added. Dealers can list now.", cta:"Sign in to enquire" },
   { key:"parts", words:["parts","spares","spare","tyre","tyres","battery","brake","filter"], title:"Parts marketplace", sub:"Genuine and aftermarket parts, delivered by CCC drivers.", cta:"Sign in to order" },
   { key:"emergency", words:["emergency","breakdown","tow","towing","roadside","stuck"], title:"GO Emergency: help comes to you", sub:"KES 500 callout. A mechanic is sent to your location.", cta:"Sign in to request" },
 ]
 
-function conceptMatches(q) {
+function conceptMatches(q, supply) {
   const s = q.trim().toLowerCase()
   if (s.length < 3) return []
-  return CONCEPTS.filter(c => c.words.some(w => w.startsWith(s) || s.includes(w)))
+  return CONCEPTS
+    .filter(c => c.words.some(w => w.startsWith(s) || s.includes(w)))
+    .map(c => (c.resolve ? { ...c, ...c.resolve(supply) } : c))
 }
 
 function ctaLabel(kind) {
@@ -39,6 +47,7 @@ export default function GlobalSearch({ variant = "web" }) {
   const [searched, setSearched] = useState(false)
   const [err, setErr] = useState(false)
   const [open, setOpen] = useState(false)
+  const [supply, setSupply] = useState(null)
   const reqId = useRef(0)
   const boxRef = useRef(null)
   const isApp = variant === "app"
@@ -79,7 +88,11 @@ export default function GlobalSearch({ variant = "web" }) {
 
   const go = () => { window.location.href = "/auth" }
   const showPanel = open && q.trim().length >= 2
-  const concepts = conceptMatches(q)
+  useEffect(() => {
+    if (!open || supply) return
+    supabase.rpc("driver_supply").then(({ data }) => { if (data) setSupply(data) })
+  }, [open])
+  const concepts = conceptMatches(q, supply)
 
   return (
     <div ref={boxRef} style={{ position:"relative", width:"100%", fontFamily:"DM Sans,sans-serif" }}>
