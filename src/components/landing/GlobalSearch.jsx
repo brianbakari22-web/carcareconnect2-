@@ -21,21 +21,22 @@ const CONCEPTS = [
   { key:"boda", words:["boda","rider","motorbike","motorcycle"], title:"Boda boda riders", sub:"No riders in your area yet. Riders earn per delivery. Sign up and get verified.", cta:"Join as a rider",
     resolve: s => n(s,"boda") > 0 ? { sub: pl(n(s,"boda"),"verified boda boda rider") + " ready for parts and parcel runs.", cta:"Sign in to request" } : {} },
   { key:"newcar", words:["new car","new cars","showroom","brand new"], title:"New cars from showrooms", sub:"Showroom listings are being added. Dealers can list now.", cta:"Sign in to enquire" },
-  { key:"parts", words:["parts","spares","spare","tyre","tyres","battery","brake","filter"], title:"Parts marketplace", sub:"Genuine and aftermarket parts, delivered by CCC drivers.", cta:"Sign in to order" },
-  { key:"emergency", words:["emergency","breakdown","tow","towing","roadside","stuck"], title:"GO Emergency: help comes to you", sub:"KES 500 callout. A mechanic is sent to your location.", cta:"Sign in to request" },
+  { key:"parts", words:["parts","spares","spare","tyre","tyres","tire","tires","battery","brake","filter","vipuri","tairi","betri"], title:"Parts marketplace", sub:"Genuine and aftermarket parts, delivered by CCC drivers.", cta:"Sign in to order" },
+  { key:"emergency", words:["emergency","breakdown","broke down","tow","towing","roadside","stuck","imekwama","wont start","won't start","not starting","dead battery","flat tyre","flat tire","puncture","overheat"], title:"GO Emergency: help comes to you", sub:"A callout fee applies. A mechanic is sent to your location.", cta:"Sign in to request" },
 ]
 
 function conceptMatches(q, supply) {
-  const s = q.trim().toLowerCase()
+  const s = q.trim().toLowerCase().replace(/[\u2019']/g, "")
   if (s.length < 3) return []
   return CONCEPTS
-    .filter(c => c.words.some(w => w.startsWith(s) || s.includes(w)))
+    .filter(c => c.words.some(w => { const x = w.replace(/'/g, ""); return (x.indexOf(" ") < 0 && x.startsWith(s)) || s.includes(x) }))
     .map(c => (c.resolve ? { ...c, ...c.resolve(supply) } : c))
 }
 
-function ctaLabel(kind) {
-  if (kind === "provider" || kind === "service") return "Sign in to book"
-  if (kind === "part") return "Sign in to order"
+function ctaLabel(r) {
+  if (r.provider_id && (r.kind === "provider" || r.kind === "service" || r.kind === "part")) return "View"
+  if (r.kind === "provider" || r.kind === "service") return "Sign in to book"
+  if (r.kind === "part") return "Sign in to order"
   return "Sign in to view"
 }
 
@@ -49,6 +50,7 @@ export default function GlobalSearch({ variant = "web" }) {
   const [open, setOpen] = useState(false)
   const [supply, setSupply] = useState(null)
   const reqId = useRef(0)
+  const loggedRef = useRef(new Set())
   const boxRef = useRef(null)
   const isApp = variant === "app"
 
@@ -62,7 +64,7 @@ export default function GlobalSearch({ variant = "web" }) {
     setLoading(true)
     const id = ++reqId.current
     const t = setTimeout(async () => {
-      const { data, error } = await supabase.rpc("global_search", {
+      const { data, error } = await supabase.rpc("global_search_v2", {
         p_query: term,
         p_town: town === "All towns" ? null : town,
       })
@@ -72,6 +74,13 @@ export default function GlobalSearch({ variant = "web" }) {
       if (error) { console.error("global_search error:", error); setErr(true); setRows([]); return }
       setErr(false)
       setRows(data || [])
+      if ((data || []).length === 0 && term.length >= 3 && conceptMatches(term, null).length === 0) {
+        const key = term.toLowerCase() + "|" + town
+        if (!loggedRef.current.has(key)) {
+          loggedRef.current.add(key)
+          supabase.rpc("log_search_miss", { p_query: term, p_town: town === "All towns" ? null : town }).then(() => {}, () => {})
+        }
+      }
     }, 300)
     return () => clearTimeout(t)
   }, [q, town])
@@ -87,6 +96,14 @@ export default function GlobalSearch({ variant = "web" }) {
   }, [])
 
   const go = () => { window.location.href = "/auth" }
+  const openRow = (r) => {
+    if (r.provider_id && (r.kind === "provider" || r.kind === "service" || r.kind === "part")) window.location.href = "/provider/" + r.provider_id
+    else go()
+  }
+  const tellUs = () => {
+    const msg = "Hi, I searched for \"" + q.trim() + "\"" + (town !== "All towns" ? " in " + town : "") + " on Car Care Connect and could not find it."
+    window.open("https://wa.me/254113858966?text=" + encodeURIComponent(msg), "_blank")
+  }
   const showPanel = open && q.trim().length >= 2
   useEffect(() => {
     if (!open || supply) return
@@ -103,7 +120,7 @@ export default function GlobalSearch({ variant = "web" }) {
           onChange={e => { setQ(e.target.value); setOpen(true) }}
           onFocus={() => setOpen(true)}
           onKeyDown={e => { if (e.key === "Escape") { setOpen(false); e.target.blur() } }}
-          placeholder="Search garages, car wash, parts..."
+          placeholder="Search a service, a part or a problem..."
           aria-label="Search Car Care Connect"
           style={{ flex:1, minWidth:0, border:"none", outline:"none", background:"transparent", fontSize:16, color:"#0f172a", padding:"8px 4px", fontFamily:"DM Sans,sans-serif" }}
         />
@@ -137,7 +154,10 @@ export default function GlobalSearch({ variant = "web" }) {
           {loading && <div style={{ padding:"14px 16px", fontSize:13, color:"#94a3b8" }}>Searching...</div>}
           {!loading && err && <div style={{ padding:"14px 16px", fontSize:13, color:"#b91c1c" }}>Search is unavailable right now. Please try again shortly.</div>}
           {!loading && !err && searched && rows.length === 0 && concepts.length === 0 && (
-            <div style={{ padding:"14px 16px", fontSize:13, color:"#64748b", lineHeight:1.6 }}>No matches yet. Try another word or town. We are adding new providers every week.</div>
+            <div style={{ padding:"14px 16px", fontSize:13, color:"#64748b", lineHeight:1.6 }}>
+              We could not find that yet. We are adding new providers every week.
+              <div><button onClick={tellUs} style={{ marginTop:8, fontSize:11, fontWeight:700, color:"#fff", background:"#e6821e", border:"none", borderRadius:100, padding:"7px 14px", cursor:"pointer", fontFamily:"DM Sans,sans-serif" }}>Tell us what you need</button></div>
+            </div>
           )}
           {!loading && !err && GROUPS.map(g => {
             const items = rows.filter(r => g.kinds.includes(r.kind))
@@ -146,16 +166,26 @@ export default function GlobalSearch({ variant = "web" }) {
               <div key={g.key}>
                 <div style={{ padding:"10px 16px 4px", fontSize:10, fontWeight:700, textTransform:"uppercase", letterSpacing:"0.1em", color:"#e6821e" }}>{g.label}</div>
                 {items.map(r => (
-                  <button key={r.kind + r.item_id} onClick={go}
+                  <button key={r.kind + r.item_id} onClick={() => openRow(r)}
                     style={{ display:"flex", width:"100%", alignItems:"center", gap:10, textAlign:"left", background:"none", border:"none", borderTop:"1px solid #f8fafc", padding:"10px 16px", cursor:"pointer", fontFamily:"DM Sans,sans-serif" }}>
                     <div style={{ flex:1, minWidth:0 }}>
                       <div style={{ fontSize:14, fontWeight:700, color:"#0f172a", overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>{r.title}</div>
                       <div style={{ fontSize:11, color:"#94a3b8", marginTop:2, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>
                         {[r.subtitle, r.town].filter(Boolean).join(" \u00b7 ")}
-                        {r.price != null && Number(r.price) > 0 ? " \u00b7 KES " + Number(r.price).toLocaleString() : ""}
+                        {r.price != null && Number(r.price) > 0 ? " \u00b7 " + (r.kind === "provider" ? "from " : "") + "KES " + Number(r.price).toLocaleString() : ""}
                       </div>
+                      {(r.verified || r.open_now != null || r.rating != null) && (
+                        <div style={{ display:"flex", gap:5, marginTop:4, flexWrap:"wrap" }}>
+                          {r.verified && <span style={{ fontSize:9, fontWeight:700, color:"#15803d", background:"#f0fdf4", border:"1px solid #bbf7d0", borderRadius:100, padding:"2px 7px" }}>Verified</span>}
+                          {r.open_24h ? <span style={{ fontSize:9, fontWeight:700, color:"#15803d", background:"#f0fdf4", border:"1px solid #bbf7d0", borderRadius:100, padding:"2px 7px" }}>Open 24 hours</span>
+                            : r.open_now === true ? <span style={{ fontSize:9, fontWeight:700, color:"#15803d", background:"#f0fdf4", border:"1px solid #bbf7d0", borderRadius:100, padding:"2px 7px" }}>Open now</span>
+                            : r.open_now === false ? <span style={{ fontSize:9, fontWeight:700, color:"#64748b", background:"#f8fafc", border:"1px solid #e2e8f0", borderRadius:100, padding:"2px 7px" }}>Closed now</span>
+                            : null}
+                          {r.rating != null && <span style={{ fontSize:9, fontWeight:700, color:"#b45309", background:"#fff8f0", border:"1px solid #fde0c0", borderRadius:100, padding:"2px 7px" }}>Rated {Number(r.rating).toFixed(1)} ({r.review_count})</span>}
+                        </div>
+                      )}
                     </div>
-                    <span style={{ flexShrink:0, fontSize:10, fontWeight:700, color:"#e6821e", background:"#fff8f0", border:"1px solid #e6821e30", borderRadius:100, padding:"5px 10px", whiteSpace:"nowrap" }}>{ctaLabel(r.kind)}</span>
+                    <span style={{ flexShrink:0, fontSize:10, fontWeight:700, color:"#e6821e", background:"#fff8f0", border:"1px solid #e6821e30", borderRadius:100, padding:"5px 10px", whiteSpace:"nowrap" }}>{ctaLabel(r)}</span>
                   </button>
                 ))}
               </div>
