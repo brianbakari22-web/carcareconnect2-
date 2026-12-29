@@ -34,7 +34,7 @@ export default function DriverOnboarding({ onComplete }) {
     setSaving(true)
     try {
       await supabase.from("profiles").update({ city:form.city }).eq("id", user.id)
-      if(form.phone) await supabase.from("profile_sensitive").upsert({ id:user.id, phone:form.phone })
+      if(form.phone) await supabase.from("profile_sensitive").upsert({ id:user.id, email:user.email, phone:form.phone })
       toast.success("Profile saved!")
       setStep(s=>s+1)
     } catch(e) { toast.error(e.message) }
@@ -54,7 +54,7 @@ export default function DriverOnboarding({ onComplete }) {
   async function saveDocuments() {
     setSaving(true)
     try {
-      await supabase.from("profile_sensitive").upsert({ id:user.id, id_number:form.id_number, drivers_license:form.license_number })
+      await supabase.from("profile_sensitive").upsert({ id:user.id, email:user.email, id_number:form.id_number, drivers_license:form.license_number })
       toast.success("Documents saved!")
       setStep(s=>s+1)
     } catch(e) { toast.error(e.message) }
@@ -64,7 +64,7 @@ export default function DriverOnboarding({ onComplete }) {
   async function saveMpesa() {
     setSaving(true)
     try {
-      await supabase.from("profile_sensitive").upsert({ id:user.id, mpesa_number:form.mpesa_number })
+      await supabase.from("profile_sensitive").upsert({ id:user.id, email:user.email, mpesa_number:form.mpesa_number })
       await supabase.from("profiles").update({ onboarding_complete:true }).eq("id", user.id)
       toast.success("M-Pesa saved!")
       setStep(s=>s+1)
