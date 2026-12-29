@@ -38,7 +38,7 @@ export default function CustomerOnboarding({ onComplete }) {
     if(!vehicle.make||!vehicle.model) return toast.error("Make and model required")
     setSavingVehicle(true)
     try {
-      ok(await supabase.from("vehicles").insert({ user_id:user.id, is_default:true, ...vehicle, year:Number(vehicle.year)||null }))
+      ok(await supabase.from("vehicles").insert({ user_id:user.id, is_default:true, ...vehicle, make:(vehicle.make||"").trim(), model:(vehicle.model||"").trim(), color:(vehicle.color||"").trim(), license_plate:(vehicle.license_plate||"").trim().toUpperCase(), year:Number(vehicle.year)||null }))
       ok(await supabase.from("profiles").update({ onboarding_complete:true }).eq("id", user.id))
       toast.success("Vehicle added!")
       setStep(s=>s+1)
