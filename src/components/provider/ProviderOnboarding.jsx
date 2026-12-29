@@ -31,7 +31,7 @@ export default function ProviderOnboarding({ onComplete }) {
   async function saveProfile() {
     setSaving(true)
     try {
-      ok(await supabase.from("profiles").update({ business_name:form.business_name, city:form.city }).eq("id", user.id))
+      ok(await supabase.from("profiles").update({ business_name:(form.business_name||"").trim(), city:(form.city||"").trim() }).eq("id", user.id))
       toast.success("Profile saved!")
       setStep(s=>s+1)
     } catch(e) { toast.error(e.message) }
