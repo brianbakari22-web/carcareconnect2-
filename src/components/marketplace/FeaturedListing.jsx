@@ -73,7 +73,7 @@ export default function FeaturedListing({ listingId, onSuccess, onClose }) {
       const { data: res, error: resErr } = await supabase.functions.invoke("daraja-stk-push", {
         body: {
           amount,
-          bookingId: payment.id,
+          booking_id: payment.id, customer_id: user.id, bookingId: payment.id,
           customerEmail: user.email,
           customerPhone: profile?.phone || "",
           customerName: (profile?.first_name||"") + " " + (profile?.last_name||""),

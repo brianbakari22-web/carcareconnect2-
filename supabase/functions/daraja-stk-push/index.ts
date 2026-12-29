@@ -9,7 +9,16 @@ const corsHeaders = {
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders })
   try {
-    const { phone, amount, booking_id, account_ref, description } = await req.json()
+    const body = await req.json()
+    if (body.ping) return new Response(JSON.stringify({ ok:true, ping:true }), { headers: { ...corsHeaders, "Content-Type": "application/json" } })
+    let { phone, amount, booking_id, account_ref, description } = body
+    booking_id = booking_id || body.bookingId
+    phone = phone || body.customerPhone
+    if (!phone && body.customer_id) {
+      const adminDb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { autoRefreshToken: false, persistSession: false } })
+      const { data: sens } = await adminDb.from("profile_sensitive").select("mpesa_number, phone").eq("id", body.customer_id).maybeSingle()
+      phone = sens?.mpesa_number || sens?.phone || phone
+    }
     if (!phone || !amount || !booking_id) throw new Error("phone, amount and booking_id required")
 
     const CONSUMER_KEY = Deno.env.get("DARAJA_CONSUMER_KEY")!
@@ -52,7 +61,7 @@ serve(async (req) => {
       TransactionDesc: description || "CCC Payment"
     }
 
-    console.log("STK Push body:", JSON.stringify(stkBody))
+    console.log("STK Push request:", JSON.stringify({ ...stkBody, Password: "[redacted]" }))
 
     const stkResp = await fetch(`${BASE_URL}/mpesa/stkpush/v1/processrequest`, {
       method: "POST",
