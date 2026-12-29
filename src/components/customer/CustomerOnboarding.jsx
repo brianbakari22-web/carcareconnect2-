@@ -15,6 +15,11 @@ const ok = (r) => { if (r && r.error) throw r.error; return r }
 
 export default function CustomerOnboarding({ onComplete }) {
   const { user, profile } = useAuth()
+  async function finish() {
+    const { error } = await supabase.from("profiles").update({ onboarding_complete:true }).eq("id", user.id)
+    if (error) { toast.error(error.message); return }
+    if (onComplete) onComplete()
+  }
   const [step, setStep] = useState(0)
   const [form, setForm] = useState({ city:profile?.city||"", phone:"" })
   const [vehicle, setVehicle] = useState({ make:"", model:"", year:"", color:"", license_plate:"" })
@@ -131,7 +136,7 @@ export default function CustomerOnboarding({ onComplete }) {
               <div style={{ fontSize:56, marginBottom:12 }}>&#128640;</div>
               <div style={{ fontFamily:"Syne", fontSize:20, fontWeight:800, marginBottom:8 }}>You are ready!</div>
               <div style={{ fontSize:13, color:"#666", marginBottom:20, lineHeight:1.6 }}>Start exploring mechanics, parts and emergency services near you.</div>
-              <button onClick={onComplete} style={{ width:"100%", background:"#e6821e", border:"none", borderRadius:12, color:"#fff", fontFamily:"Syne,sans-serif", fontSize:15, fontWeight:700, padding:"14px", cursor:"pointer" }}>
+              <button onClick={finish} style={{ width:"100%", background:"#e6821e", border:"none", borderRadius:12, color:"#fff", fontFamily:"Syne,sans-serif", fontSize:15, fontWeight:700, padding:"14px", cursor:"pointer" }}>
                 Explore Car Care Connect
               </button>
             </div>

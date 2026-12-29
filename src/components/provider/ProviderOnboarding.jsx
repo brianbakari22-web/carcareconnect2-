@@ -16,6 +16,11 @@ const ok = (r) => { if (r && r.error) throw r.error; return r }
 
 export default function ProviderOnboarding({ onComplete }) {
   const { user, profile } = useAuth()
+  async function finish() {
+    const { error } = await supabase.from("profiles").update({ onboarding_complete:true }).eq("id", user.id)
+    if (error) { toast.error(error.message); return }
+    if (onComplete) onComplete()
+  }
   const [step, setStep] = useState(0)
   const [form, setForm] = useState({ business_name:profile?.business_name||"", city:profile?.city||"", address:"", mpesa_number:"", latitude:null, longitude:null })
   const [saving, setSaving] = useState(false)
@@ -173,7 +178,7 @@ export default function ProviderOnboarding({ onComplete }) {
                   <div key={i} style={{ fontSize:13, color:"#555", marginBottom:6 }}>{item}</div>
                 ))}
               </div>
-              <button onClick={onComplete} style={{ width:"100%", background:"#e6821e", border:"none", borderRadius:12, color:"#fff", fontFamily:"Syne,sans-serif", fontSize:15, fontWeight:700, padding:"14px", cursor:"pointer" }}>
+              <button onClick={finish} style={{ width:"100%", background:"#e6821e", border:"none", borderRadius:12, color:"#fff", fontFamily:"Syne,sans-serif", fontSize:15, fontWeight:700, padding:"14px", cursor:"pointer" }}>
                 Go to my dashboard
               </button>
             </div>

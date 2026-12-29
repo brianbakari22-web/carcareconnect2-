@@ -13,8 +13,15 @@ const STEPS = [
   { id:"done", title:"All set!" },
 ]
 
+const ok = (r) => { if (r && r.error) throw r.error; return r }
+
 export default function DriverOnboarding({ onComplete }) {
   const { user, profile } = useAuth()
+  async function finish() {
+    const { error } = await supabase.from("profiles").update({ onboarding_complete:true }).eq("id", user.id)
+    if (error) { toast.error(error.message); return }
+    if (onComplete) onComplete()
+  }
   const isConcierge = profile?.driver_category === "concierge"
   
   // For concierge drivers skip vehicle step
@@ -33,8 +40,8 @@ export default function DriverOnboarding({ onComplete }) {
   async function saveProfile() {
     setSaving(true)
     try {
-      await supabase.from("profiles").update({ city:form.city }).eq("id", user.id)
-      if(form.phone) await supabase.from("profile_sensitive").upsert({ id:user.id, email:user.email, phone:form.phone })
+      ok(await supabase.from("profiles").update({ city:form.city }).eq("id", user.id))
+      if(form.phone) ok(await supabase.from("profile_sensitive").upsert({ id:user.id, email:user.email, phone:form.phone }))
       toast.success("Profile saved!")
       setStep(s=>s+1)
     } catch(e) { toast.error(e.message) }
@@ -44,7 +51,7 @@ export default function DriverOnboarding({ onComplete }) {
   async function saveVehicle() {
     setSaving(true)
     try {
-      await supabase.from("driver_vehicles").upsert({ driver_id:user.id, ...vehicle, year:Number(vehicle.year)||null })
+      ok(await supabase.from("profiles").update({ vehicle_model:[(vehicle.make||"").trim(),(vehicle.model||"").trim()].filter(Boolean).join(" ")||null, vehicle_year:Number(vehicle.year)||null, vehicle_color:(vehicle.color||"").trim()||null, vehicle_plate:(vehicle.license_plate||"").trim().toUpperCase()||null }).eq("id", user.id))
       toast.success("Vehicle saved!")
       setStep(s=>s+1)
     } catch(e) { toast.error(e.message) }
@@ -54,7 +61,7 @@ export default function DriverOnboarding({ onComplete }) {
   async function saveDocuments() {
     setSaving(true)
     try {
-      await supabase.from("profile_sensitive").upsert({ id:user.id, email:user.email, id_number:form.id_number, drivers_license:form.license_number })
+      ok(await supabase.from("profile_sensitive").upsert({ id:user.id, email:user.email, id_number:form.id_number, drivers_license:form.license_number }))
       toast.success("Documents saved!")
       setStep(s=>s+1)
     } catch(e) { toast.error(e.message) }
@@ -64,8 +71,8 @@ export default function DriverOnboarding({ onComplete }) {
   async function saveMpesa() {
     setSaving(true)
     try {
-      await supabase.from("profile_sensitive").upsert({ id:user.id, email:user.email, mpesa_number:form.mpesa_number })
-      await supabase.from("profiles").update({ onboarding_complete:true }).eq("id", user.id)
+      ok(await supabase.from("profile_sensitive").upsert({ id:user.id, email:user.email, mpesa_number:form.mpesa_number }))
+      ok(await supabase.from("profiles").update({ onboarding_complete:true }).eq("id", user.id))
       toast.success("M-Pesa saved!")
       setStep(s=>s+1)
     } catch(e) { toast.error(e.message) }
@@ -207,7 +214,7 @@ export default function DriverOnboarding({ onComplete }) {
                 <div style={{ display:"flex", gap:8, marginBottom:4 }}><span style={{ color:"#1d9e75" }}>2.</span> You receive approval notification</div>
                 <div style={{ display:"flex", gap:8 }}><span style={{ color:"#1d9e75" }}>3.</span> Start receiving trip requests</div>
               </div>
-              <button onClick={onComplete} style={{ width:"100%", background:"#1d9e75", border:"none", borderRadius:12, color:"#fff", fontFamily:"Syne,sans-serif", fontSize:15, fontWeight:700, padding:"14px", cursor:"pointer" }}>
+              <button onClick={finish} style={{ width:"100%", background:"#1d9e75", border:"none", borderRadius:12, color:"#fff", fontFamily:"Syne,sans-serif", fontSize:15, fontWeight:700, padding:"14px", cursor:"pointer" }}>
                 Go to my dashboard
               </button>
             </div>
