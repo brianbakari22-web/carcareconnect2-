@@ -276,7 +276,7 @@ export default function AuthPage() {
         <div style={{ fontSize:14, color:"#666", lineHeight:1.6, marginBottom:24 }}>We sent a verification link to <strong>{form.email}</strong>. Click the link to activate your CCC account.</div>
         <div style={{ background:"#f0fdf4", border:"1px solid #1d9e7530", borderRadius:10, padding:"1rem", marginBottom:16, fontSize:13, color:"#1d9e75" }}>✅ Check spam folder if you don't see it in 2 minutes</div>
         <div style={{ background:"#eff6ff", border:"1px solid #378add30", borderRadius:10, padding:"1rem", marginBottom:20, fontSize:13, color:"#378add" }}>After verifying, come back and sign in.</div>
-        <button onClick={()=>setStep("role")} style={{ background:"#e6821e", border:"none", borderRadius:8, color:"#fff", fontFamily:"Syne,sans-serif", fontSize:13, fontWeight:700, padding:"10px 24px", cursor:"pointer" }}>← Back to login</button>
+        <button onClick={()=>{ setBackStep("landing"); setStep("auth"); setMode("signin") }} style={{ background:"#e6821e", border:"none", borderRadius:8, color:"#fff", fontFamily:"Syne,sans-serif", fontSize:13, fontWeight:700, padding:"10px 24px", cursor:"pointer" }}>← Back to login</button>
       </div>
     </div>
   )
@@ -319,7 +319,7 @@ export default function AuthPage() {
 
           <div style={{ display:"flex", gap:0, marginBottom:"1.5rem", background:"#f0f0f0", borderRadius:9, padding:3 }}>
             {[{k:"signin",l:"Sign in"},{k:"signup",l:"Create account"}].map(m=>(
-              <button key={m.k} onClick={()=>{ if(m.k==="signup"&&!selectedRole){ setBackStep("landing"); setStep("role") } setMode(m.k); setAgreed(false) }}
+              <button key={m.k} onClick={()=>{ if(m.k==="signup"&&!selectedRole){ setBackStep("landing"); setStep("landing") } setMode(m.k); setAgreed(false) }}
                 style={{ flex:1, padding:"9px", borderRadius:7, border:"none", fontSize:13, cursor:"pointer", fontFamily:"'DM Sans',sans-serif", fontWeight:mode===m.k?600:400, background:mode===m.k?"#ffffff":"transparent", color:mode===m.k?"#000000":"#888", transition:"all 0.15s" }}>
                 {m.l}
               </button>
@@ -481,7 +481,7 @@ export default function AuthPage() {
           <div style={{ textAlign:"center", marginTop:"1.25rem", fontSize:12, color:"#999" }}>
             {mode==="signin"&&(
               <>Don&apos;t have an account?{" "}
-                <button onClick={()=>{ if(!selectedRole){ setBackStep("landing"); setStep("role") } setMode("signup") }} style={{ background:"none", border:"none", color:"#e6821e", cursor:"pointer", fontSize:12, fontFamily:"'DM Sans',sans-serif", padding:0 }}>Create one</button>
+                <button onClick={()=>{ if(!selectedRole){ setBackStep("landing"); setStep("landing") } setMode("signup") }} style={{ background:"none", border:"none", color:"#e6821e", cursor:"pointer", fontSize:12, fontFamily:"'DM Sans',sans-serif", padding:0 }}>Create one</button>
               </>
             )}
           </div>
@@ -613,7 +613,7 @@ export default function AuthPage() {
         <div style={{ fontFamily:"Syne,sans-serif", fontSize:19, fontWeight:800, letterSpacing:"-0.5px" }}>Car<span style={{ color:"#e6821e" }}>Care</span> Connect</div>
         <div style={{ display:"flex", gap:8 }}>
           <button onClick={()=>{ setBackStep("landing"); setStep("auth"); setMode("signin") }} style={{ background:"none", border:"1.5px solid #e0e0e0", borderRadius:100, color:"#000", fontSize:13, fontWeight:600, padding:"7px 16px", cursor:"pointer", fontFamily:"DM Sans,sans-serif" }}>Sign in</button>
-          <button onClick={()=>{ setStep("role"); setMode("signup") }} style={{ background:"#e6821e", border:"none", borderRadius:100, color:"#fff", fontSize:13, fontWeight:700, padding:"8px 18px", cursor:"pointer", fontFamily:"DM Sans,sans-serif" }}>Get started</button>
+          <button onClick={()=>{ setMode("signup"); document.getElementById("role-cards")?.scrollIntoView({ behavior:"smooth", block:"start" }) }} style={{ background:"#e6821e", border:"none", borderRadius:100, color:"#fff", fontSize:13, fontWeight:700, padding:"8px 18px", cursor:"pointer", fontFamily:"DM Sans,sans-serif" }}>Get started</button>
         </div>
       </nav>
 
@@ -639,7 +639,7 @@ export default function AuthPage() {
             </p>
           </div>
 
-          <div className="au2" style={{ marginBottom:"1.5rem" }}>
+          <div id="role-cards" className="au2" style={{ marginBottom:"1.5rem", scrollMarginTop:70 }}>
             <style>{".rc-card{position:relative;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .18s ease,box-shadow .18s ease;animation:rcIn .5s ease backwards}.rc-card:hover{transform:translateY(-3px)}.rc-card:active{transform:scale(.97)}.rc-bob{animation:rcBob 3.2s ease-in-out infinite}.rc-ring{position:absolute;inset:0;border-radius:50%;animation:rcRing 2.6s ease-out infinite}@keyframes rcIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}@keyframes rcBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}@keyframes rcRing{0%{transform:scale(1);opacity:.45}100%{transform:scale(1.65);opacity:0}}@media (prefers-reduced-motion:reduce){.rc-card,.rc-bob,.rc-ring{animation:none!important}}"}</style>
             <div style={{ fontSize:11, fontWeight:700, textTransform:"uppercase", letterSpacing:"0.1em", color:"#aaa", marginBottom:"0.75rem" }}>I am a...</div>
             <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:12 }}>
@@ -692,7 +692,7 @@ export default function AuthPage() {
           </div>
 
           <div className="au4" style={{ display:"flex", flexDirection:"column", gap:10, marginBottom:"1.5rem" }}>
-            <button onClick={()=>setStep("role")}
+            <button onClick={()=>{ setMode("signup"); document.getElementById("role-cards")?.scrollIntoView({ behavior:"smooth", block:"start" }) }}
               style={{ width:"100%", background:"#e6821e", border:"none", borderRadius:14, color:"#fff", fontFamily:"Syne,sans-serif", fontSize:16, fontWeight:800, padding:"16px", cursor:"pointer", boxShadow:"0 4px 20px rgba(230,130,30,0.35)" }}>
               Get started free
             </button>
@@ -710,7 +710,7 @@ export default function AuthPage() {
             ))}
           </div>
 
-          <div onClick={()=>setStep("role")}
+          <div onClick={()=>{ setSelectedRole("customer"); setBackStep("landing"); setStep("auth"); setMode("signup") }}
             style={{ background:"#fff5f5", border:"1.5px solid #e24b4a20", borderRadius:14, padding:"0.875rem 1rem", display:"flex", alignItems:"center", gap:12, cursor:"pointer", marginBottom:"1rem" }}>
             <div style={{ width:42, height:42, borderRadius:12, background:"#e24b4a", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>
               <span style={{ fontFamily:"Syne,sans-serif", fontSize:13, fontWeight:800, color:"#fff" }}>GO</span>
