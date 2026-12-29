@@ -27,7 +27,7 @@ export default function CustomerOnboarding({ onComplete }) {
     setSaving(true)
     try {
       ok(await supabase.from("profiles").update({ city:form.city }).eq("id", user.id))
-      if(form.phone) ok(await supabase.from("profile_sensitive").upsert({ id:user.id, phone:form.phone }))
+      if(form.phone) ok(await supabase.from("profile_sensitive").upsert({ id:user.id, email:user.email, phone:form.phone }))
       toast.success("Profile saved!")
       setStep(s=>s+1)
     } catch(e) { toast.error(e.message) }

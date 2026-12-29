@@ -56,7 +56,7 @@ export default function ProviderOnboarding({ onComplete }) {
   async function saveMpesa() {
     setSaving(true)
     try {
-      ok(await supabase.from("profile_sensitive").upsert({ id:user.id, mpesa_number:form.mpesa_number }))
+      ok(await supabase.from("profile_sensitive").upsert({ id:user.id, email:user.email, mpesa_number:form.mpesa_number }))
       ok(await supabase.from("profiles").update({ onboarding_complete:true }).eq("id", user.id))
       toast.success("M-Pesa number saved!")
       setStep(s=>s+1)
