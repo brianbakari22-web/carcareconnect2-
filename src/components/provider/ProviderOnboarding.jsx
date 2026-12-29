@@ -12,6 +12,8 @@ const STEPS = [
   { id:"done", title:"You are ready!", icon:"done" },
 ]
 
+const ok = (r) => { if (r && r.error) throw r.error; return r }
+
 export default function ProviderOnboarding({ onComplete }) {
   const { user, profile } = useAuth()
   const [step, setStep] = useState(0)
@@ -24,7 +26,7 @@ export default function ProviderOnboarding({ onComplete }) {
   async function saveProfile() {
     setSaving(true)
     try {
-      await supabase.from("profiles").update({ business_name:form.business_name, city:form.city }).eq("id", user.id)
+      ok(await supabase.from("profiles").update({ business_name:form.business_name, city:form.city }).eq("id", user.id))
       toast.success("Profile saved!")
       setStep(s=>s+1)
     } catch(e) { toast.error(e.message) }
@@ -36,7 +38,7 @@ export default function ProviderOnboarding({ onComplete }) {
   async function saveLocation() {
     setSaving(true)
     try {
-      await supabase.from("profiles").update({ city:form.city, latitude:form.latitude, longitude:form.longitude }).eq("id", user.id)
+      ok(await supabase.from("profiles").update({ city:form.city, latitude:form.latitude, longitude:form.longitude }).eq("id", user.id))
       toast.success("Location saved!")
       setStep(s=>s+1)
     } catch(e) { toast.error(e.message) }
@@ -54,8 +56,8 @@ export default function ProviderOnboarding({ onComplete }) {
   async function saveMpesa() {
     setSaving(true)
     try {
-      await supabase.from("profile_sensitive").upsert({ id:user.id, mpesa_number:form.mpesa_number })
-      await supabase.from("profiles").update({ onboarding_complete:true }).eq("id", user.id)
+      ok(await supabase.from("profile_sensitive").upsert({ id:user.id, mpesa_number:form.mpesa_number }))
+      ok(await supabase.from("profiles").update({ onboarding_complete:true }).eq("id", user.id))
       toast.success("M-Pesa number saved!")
       setStep(s=>s+1)
     } catch(e) { toast.error(e.message) }

@@ -11,6 +11,8 @@ const STEPS = [
   { id:"done", title:"All set!" },
 ]
 
+const ok = (r) => { if (r && r.error) throw r.error; return r }
+
 export default function CustomerOnboarding({ onComplete }) {
   const { user, profile } = useAuth()
   const [step, setStep] = useState(0)
@@ -24,8 +26,8 @@ export default function CustomerOnboarding({ onComplete }) {
   async function saveProfile() {
     setSaving(true)
     try {
-      await supabase.from("profiles").update({ city:form.city }).eq("id", user.id)
-      if(form.phone) await supabase.from("profile_sensitive").upsert({ id:user.id, phone:form.phone })
+      ok(await supabase.from("profiles").update({ city:form.city }).eq("id", user.id))
+      if(form.phone) ok(await supabase.from("profile_sensitive").upsert({ id:user.id, phone:form.phone }))
       toast.success("Profile saved!")
       setStep(s=>s+1)
     } catch(e) { toast.error(e.message) }
@@ -36,8 +38,8 @@ export default function CustomerOnboarding({ onComplete }) {
     if(!vehicle.make||!vehicle.model) return toast.error("Make and model required")
     setSavingVehicle(true)
     try {
-      await supabase.from("vehicles").insert({ customer_id:user.id, ...vehicle, year:Number(vehicle.year)||null })
-      await supabase.from("profiles").update({ onboarding_complete:true }).eq("id", user.id)
+      ok(await supabase.from("vehicles").insert({ user_id:user.id, is_default:true, ...vehicle, year:Number(vehicle.year)||null }))
+      ok(await supabase.from("profiles").update({ onboarding_complete:true }).eq("id", user.id))
       toast.success("Vehicle added!")
       setStep(s=>s+1)
     } catch(e) { toast.error(e.message) }
@@ -45,7 +47,7 @@ export default function CustomerOnboarding({ onComplete }) {
   }
 
   async function skipToEnd() {
-    await supabase.from("profiles").update({ onboarding_complete:true }).eq("id", user.id)
+    const rs = await supabase.from("profiles").update({ onboarding_complete:true }).eq("id", user.id); if (rs.error) console.error("onboarding skip failed", rs.error)
     setStep(3)
   }
 
